@@ -1,4 +1,4 @@
-name: Deploy static site to Pages
+name: Build and publish public to gh-pages
 
 on:
   push:
@@ -9,18 +9,22 @@ permissions:
   contents: write
 
 jobs:
-  deploy:
+  build-and-publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install dependencies
-        run: python3 -m pip install polib
+      - name: Install polib
+        run: python3 -m pip install --upgrade pip && python3 -m pip install polib
+      - name: Ensure output locale directory exists
+        run: mkdir -p public/locales
       - name: Generate locale JSON files
         run: python3 tools/po2json.py
-      - name: Deploy to gh-pages branch
+      - name: Publish ./public to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
