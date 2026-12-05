@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 9 9"
+   version="1.1"
+   id="svg2"
+   sodipodi:docname="favicon.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   inkscape:export-filename="favicon.png"
+   inkscape:export-xdpi="6000"
+   inkscape:export-ydpi="6000"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2" />
+  <sodipodi:namedview
+     id="namedview2"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="22.833333"
+     inkscape:cx="6.8321169"
+     inkscape:cy="5.9124088"
+     inkscape:window-width="1920"
+     inkscape:window-height="1011"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg2" />
+  <path
+     fill="#0a0a0a"
+     stroke="#c12627"
+     stroke-width=".5"
+     d="M.25.25h6.5l2 2v6.5h-6.5l-2-2z"
+     id="path1" />
+  <path
+     fill="#c12627"
+     d="M 2,2 H 3 V 7 H 2 Z M 5,2 H 6 V 3 H 5 Z M 4,3 H 5 V 4 H 4 Z M 3,4 H 5 V 5 H 3 Z M 4,5 H 5 V 6 H 4 Z M 5,6 H 6 V 7 H 5 Z"
+     id="path2" />
+  <a
+     id="a2"
+     xlink:href="https://www.apache.org/licenses/LICENSE-2.0"
+     target="_blank"
+     transform="matrix(0.19367507,0.18271009,-0.18271009,0.19367507,0.70342284,1.592797)"
+     style="display:none;stroke-width:3.75576"
+     sodipodi:insensitive="true">
+    <text
+       xml:space="preserve"
+       style="font-size:1.33333px;font-family:'Adwaita Mono';-inkscape-font-specification:'Adwaita Mono, Normal';writing-mode:lr-tb;direction:ltr;fill:#000000;stroke-width:22.5346"
+       x="-3.6232772"
+       y="-0.89807725"
+       id="text2"><tspan
+         sodipodi:role="line"
+         id="tspan2"
+         x="-3.6232772"
+         y="-0.89807725"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:1.33333px;font-family:Anta;-inkscape-font-specification:'Anta, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:22.5346">Favicon Kryptik - 2026 - © 2026 Hansarmark · Licence Apache-2.0 </tspan></text>
+  </a>
+</svg>
