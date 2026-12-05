@@ -1,0 +1,3 @@
+# Générés par tools/po2json.py, ça devrait bien fonctionner, à voir au test
+public/locales/*.json
+__pycache__/

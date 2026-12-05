@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!--
+  Kryptik — © 2026 Hansarmark
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at https://www.apache.org/licenses/LICENSE-2.0
+  Unless required by applicable law or agreed to in writing, software distributed
+  under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+  CONDITIONS OF ANY KIND, either express or implied.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Kryptik cache un message dans une image, directement dans ton navigateur.">
+<title data-i18n="Kryptik — cache un message dans une image">Kryptik — cache un message dans une image</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<header>
+<h1 id="logo" aria-label="Kryptik" title="Clique pour brouiller" data-i18n-title="Clique pour brouiller"><span id="logo-t" aria-hidden="true">Kryptik</span></h1>
+<p class="tag" id="tag"></p>
+<div class="topline">
+<a class="doclink" href="docs.html" data-i18n="Lire la documentation">Lire la documentation</a>
+<label class="lang" id="lang-box" hidden><span data-i18n="Langue">Langue</span> <select id="lang"></select></label>
+</div>
+</header>
+
+<div class="tabs" role="group" aria-label="Mode" data-i18n-aria-label="Mode">
+<button type="button" id="t-hide" aria-pressed="true" data-i18n="Cacher">Cacher</button>
+<button type="button" id="t-reveal" aria-pressed="false" data-i18n="Révéler">Révéler</button>
+</div>
+
+<section class="card" id="p-hide">
+<fieldset>
+<legend data-i18n="Support">Support</legend>
+<label class="opt"><input type="radio" name="sup-h" id="sup-h-image" value="image" checked> <span data-i18n="Image">Image</span></label>
+<label class="opt"><input type="radio" name="sup-h" id="sup-h-words" value="words"> <span data-i18n="Mots">Mots</span></label>
+<label class="opt"><input type="radio" name="sup-h" id="sup-h-invis" value="invisible"> <span data-i18n="Caractères invisibles">Caractères invisibles</span></label>
+<p class="hint" id="sup-h-note" aria-live="polite"></p>
+</fieldset>
+
+<div id="sup-h-image-box">
+<label class="drop" id="drop-h">
+<input type="file" accept="image/*,.tif,.tiff" id="file-h">
+<span id="name-h">Dépose une image ici, ou touche pour en choisir une</span>
+</label>
+</div>
+
+<div id="sup-h-invis-box" hidden>
+<label class="field"><span data-i18n="Texte porteur">Texte porteur</span>
+<textarea id="cover-h" placeholder="Un texte anodin, dans lequel se glissera le message" data-i18n-placeholder="Un texte anodin, dans lequel se glissera le message"></textarea></label>
+<p class="hint" data-i18n="Ce texte reste visible tel quel ; le message se cache dedans, invisible à l’œil.">Ce texte reste visible tel quel ; le message se cache dedans, invisible à l’œil.</p>
+</div>
+
+<label class="field"><span data-i18n="Ton message secret">Ton message secret</span>
+<textarea id="msg" placeholder="Écris ici ce que personne ne doit voir" data-i18n-placeholder="Écris ici ce que personne ne doit voir"></textarea></label>
+<div class="meter" id="meter" aria-hidden="true"></div>
+<p class="hint" id="cap" aria-live="polite"></p>
+<label class="field"><span data-i18n="Mot de passe (facultatif)">Mot de passe (facultatif)</span>
+<input type="password" id="pw-h" autocomplete="new-password" spellcheck="false"></label>
+<label class="opt"><input type="checkbox" class="show-pw" data-target="pw-h"> <span data-i18n="Afficher le mot de passe">Afficher le mot de passe</span></label>
+<p class="hint" data-i18n="Avec un mot de passe, le message est aussi chiffré (AES-256).">Avec un mot de passe, le message est aussi chiffré (AES-256).</p>
+
+<details>
+<summary data-i18n="Signer avec une clé PGP">Signer avec une clé PGP</summary>
+<label class="field"><span data-i18n="Clé privée (format ASCII)">Clé privée (format ASCII)</span>
+<textarea id="pgp-priv" spellcheck="false" placeholder="-----BEGIN PGP PRIVATE KEY BLOCK-----"></textarea></label>
+<label class="field"><span data-i18n="Phrase secrète de la clé">Phrase secrète de la clé</span>
+<input type="password" id="pgp-pass" autocomplete="off" spellcheck="false"></label>
+<label class="opt"><input type="checkbox" class="show-pw" data-target="pgp-pass"> <span data-i18n="Afficher le mot de passe">Afficher le mot de passe</span></label>
+<p class="hint" data-i18n="Ton destinataire pourra prouver que le message vient de toi avec ta clé publique.">Ton destinataire pourra prouver que le message vient de toi avec ta clé publique.</p>
+<button class="btn alt" type="button" id="gen" data-i18n="Générer une paire de clés">Générer une paire de clés</button>
+<p class="hint" id="gen-msg" aria-live="polite"></p>
+<div id="gen-box" hidden>
+<label class="field"><span data-i18n="Clé publique à transmettre">Clé publique à transmettre</span>
+<textarea id="gen-pub" readonly></textarea></label>
+<p class="hint" data-i18n="La clé privée est déjà remplie plus haut, sans phrase secrète. Copie-la et garde-la en lieu sûr.">La clé privée est déjà remplie plus haut, sans phrase secrète. Copie-la et garde-la en lieu sûr.</p>
+</div>
+</details>
+
+<div class="row">
+<button class="btn" id="go-h" type="button" disabled data-i18n="Cacher le message">Cacher le message</button>
+<button class="btn alt" id="del-h" type="button" hidden data-i18n="Supprimer l’image">Supprimer l’image</button>
+</div>
+
+<div class="out" id="out-h" hidden>
+<p class="ok"></p>
+<img id="res" alt="Image contenant le message caché" data-i18n-alt="Image contenant le message caché">
+<canvas id="diff" hidden role="img" aria-label="Carte des pixels modifiés, en rouge" data-i18n-aria-label="Carte des pixels modifiés, en rouge"></canvas>
+<p class="hint" id="stats"></p>
+<fieldset id="fmt-box">
+<legend data-i18n="Format du fichier">Format du fichier</legend>
+<label class="opt"><input type="radio" name="fm" id="fm-png" value="png" checked> <span data-i18n="PNG (recommandé, sans perte)">PNG (recommandé, sans perte)</span></label>
+<label class="opt"><input type="radio" name="fm" id="fm-orig" value="orig"> <span id="fm-orig-l"></span></label>
+<p class="hint" id="fmt-note" aria-live="polite"></p>
+</fieldset>
+<fieldset id="name-box">
+<legend data-i18n="Nom du fichier">Nom du fichier</legend>
+<label class="opt"><input type="radio" name="nm" value="keep" checked> <span data-i18n="Garder le nom d’origine">Garder le nom d’origine</span></label>
+<label class="opt"><input type="radio" name="nm" value="new"> <span data-i18n="Choisir un nouveau nom">Choisir un nouveau nom</span></label>
+<input type="text" id="newname" placeholder="nouveau-nom" data-i18n-placeholder="nouveau-nom" aria-label="Nouveau nom du fichier" data-i18n-aria-label="Nouveau nom du fichier" disabled>
+<p class="hint" data-i18n="L’extension suit le format choisi ci-dessus.">L’extension suit le format choisi ci-dessus.</p>
+</fieldset>
+<label class="field" id="txt-out-box" hidden><span data-i18n="Texte obtenu">Texte obtenu</span>
+<textarea id="txt-out" readonly></textarea></label>
+<div class="row">
+<button class="btn" id="dl" type="button" data-i18n="Enregistrer le fichier">Enregistrer le fichier</button>
+<button class="btn alt" id="cp" type="button" hidden data-i18n="Copier le texte">Copier le texte</button>
+<button class="btn alt" id="sh" type="button" hidden data-i18n="Partager">Partager</button>
+<button class="btn alt" id="tg" type="button"></button>
+</div>
+</div>
+</section>
+
+<section class="card" id="p-reveal" hidden>
+<fieldset>
+<legend data-i18n="Support">Support</legend>
+<label class="opt"><input type="radio" name="sup-r" id="sup-r-image" value="image" checked> <span data-i18n="Image">Image</span></label>
+<label class="opt"><input type="radio" name="sup-r" id="sup-r-words" value="words"> <span data-i18n="Mots">Mots</span></label>
+<label class="opt"><input type="radio" name="sup-r" id="sup-r-invis" value="invisible"> <span data-i18n="Caractères invisibles">Caractères invisibles</span></label>
+</fieldset>
+
+<div id="sup-r-image-box">
+<label class="drop" id="drop-r">
+<input type="file" accept="image/*,.tif,.tiff" id="file-r">
+<span id="name-r">Dépose l’image reçue ici, ou touche pour la choisir</span>
+</label>
+</div>
+<label class="field" id="sup-r-text-box" hidden><span data-i18n="Texte reçu">Texte reçu</span>
+<textarea id="txt-in" placeholder="Colle ici le texte reçu" data-i18n-placeholder="Colle ici le texte reçu"></textarea></label>
+
+<label class="field"><span data-i18n="Mot de passe (si le message est chiffré)">Mot de passe (si le message est chiffré)</span>
+<input type="password" id="pw-r" autocomplete="off" spellcheck="false"></label>
+<label class="opt"><input type="checkbox" class="show-pw" data-target="pw-r"> <span data-i18n="Afficher le mot de passe">Afficher le mot de passe</span></label>
+<details>
+<summary data-i18n="Vérifier une signature PGP">Vérifier une signature PGP</summary>
+<label class="field"><span data-i18n="Clé publique de l’expéditeur">Clé publique de l’expéditeur</span>
+<textarea id="pgp-pub" spellcheck="false" placeholder="-----BEGIN PGP PUBLIC KEY BLOCK-----"></textarea></label>
+</details>
+<div class="row">
+<button class="btn" id="go-r" type="button" disabled data-i18n="Révéler le message">Révéler le message</button>
+<button class="btn alt" id="del-r" type="button" hidden data-i18n="Supprimer l’image">Supprimer l’image</button>
+</div>
+<div class="out" id="out-r" hidden role="status">
+<pre id="txt" aria-hidden="true"></pre>
+<span class="sr" id="sr"></span>
+<p class="hint" id="sig-res"></p>
+</div>
+</section>
+
+<p class="note" data-i18n="Tout se passe dans ton navigateur : l’image et le texte ne partent nulle part. Kryptik range chaque bit du message dans le dernier bit des canaux rouge, vert et bleu des pixels, puis enregistre le résultat sans perte.">Tout se passe dans ton navigateur : l’image et le texte ne partent nulle part. Kryptik range chaque bit du message dans le dernier bit des canaux rouge, vert et bleu des pixels, puis enregistre le résultat sans perte.</p>
+<footer>© 2026 Hansarmark · <span data-i18n="Licence">Licence</span> <a href="LICENSE.txt">Apache-2.0</a> · <span data-i18n="Police">Police</span> Anta (SIL OFL 1.1) · <a href="vendor/openpgp.LICENSE.txt">OpenPGP.js</a> (LGPL-3.0)</footer>
+<!-- Mettre le site d'Hansarmark quand il y en aura un (si un jour) -->
+</main>
+<script src="vendor/openpgp.min.js"></script>
+<script src="js/wordlist.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
