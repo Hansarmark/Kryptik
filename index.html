@@ -12,24 +12,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
 <meta name="description" content="Kryptik cache un message dans une image, directement dans ton navigateur.">
 <title data-i18n="Kryptik — cache un message dans une image">Kryptik — cache un message dans une image</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<main>
-<header>
+<body data-page="app">
+<a class="skip" href="#main" data-i18n="Aller au contenu">Aller au contenu</a>
+<div class="shell">
+<div id="site-nav"></div>
+<div class="main-col">
+<main class="content" id="main" tabindex="-1">
 <h1 id="logo" aria-label="Kryptik" title="Clique pour brouiller" data-i18n-title="Clique pour brouiller"><span id="logo-t" aria-hidden="true">Kryptik</span></h1>
 <p class="tag" id="tag"></p>
-<div class="topline">
-<a class="doclink" href="docs.html" data-i18n="Lire la documentation">Lire la documentation</a>
-<label class="lang" id="lang-box" hidden><span data-i18n="Langue">Langue</span> <select id="lang"></select></label>
-</div>
-</header>
 
 <div class="tabs" role="group" aria-label="Mode" data-i18n-aria-label="Mode">
 <button type="button" id="t-hide" aria-pressed="true" data-i18n="Cacher">Cacher</button>
@@ -50,12 +51,35 @@
 <input type="file" accept="image/*,.tif,.tiff" id="file-h">
 <span id="name-h">Dépose une image ici, ou touche pour en choisir une</span>
 </label>
+<details>
+<summary data-i18n="Répartir les pixels selon une clé">Répartir les pixels selon une clé</summary>
+<label class="field"><span data-i18n="Clé de répartition">Clé de répartition</span>
+<input type="password" id="rk-h" autocomplete="off" spellcheck="false"></label>
+<label class="opt"><input type="checkbox" class="show-pw" data-target="rk-h"> <span data-i18n="Afficher le mot de passe">Afficher le mot de passe</span></label>
+<p class="hint" data-i18n="Avec cette clé, les octets du message sont éparpillés dans l’image au lieu de se suivre : une analyse statistique des pixels modifiés a plus de mal à les repérer. Redonne exactement la même clé pour révéler le message. Ce n’est pas un mot de passe qui protège le contenu : utilise aussi un mot de passe pour ça.">Avec cette clé, les octets du message sont éparpillés dans l’image au lieu de se suivre : une analyse statistique des pixels modifiés a plus de mal à les repérer. Redonne exactement la même clé pour révéler le message. Ce n’est pas un mot de passe qui protège le contenu : utilise aussi un mot de passe pour ça.</p>
+</details>
+<details id="file-h-details">
+<summary data-i18n="Cacher un fichier (au lieu d’un message texte)">Cacher un fichier (au lieu d’un message texte)</summary>
+<label class="drop" id="drop-file-h">
+<input type="file" id="file-to-hide">
+<span id="name-file-to-hide" data-i18n="Dépose un fichier ici, ou touche pour en choisir un">Dépose un fichier ici, ou touche pour en choisir un</span>
+</label>
+<p class="hint" data-i18n="Remplace le message texte ci-dessous : le fichier est caché tel quel, avec son nom et son type. Le mot de passe et la répartition des pixels restent utilisables ; la signature et le chiffrement PGP, pas dans cette version.">Remplace le message texte ci-dessous : le fichier est caché tel quel, avec son nom et son type. Le mot de passe et la répartition des pixels restent utilisables ; la signature et le chiffrement PGP, pas dans cette version.</p>
+<button class="btn alt" type="button" id="file-h-clear" hidden data-i18n="Retirer le fichier">Retirer le fichier</button>
+</details>
 </div>
 
 <div id="sup-h-invis-box" hidden>
 <label class="field"><span data-i18n="Texte porteur">Texte porteur</span>
 <textarea id="cover-h" placeholder="Un texte anodin, dans lequel se glissera le message" data-i18n-placeholder="Un texte anodin, dans lequel se glissera le message"></textarea></label>
 <p class="hint" data-i18n="Ce texte reste visible tel quel ; le message se cache dedans, invisible à l’œil.">Ce texte reste visible tel quel ; le message se cache dedans, invisible à l’œil.</p>
+</div>
+
+<div id="sup-h-words-box" hidden>
+<label class="drop" id="drop-msg-file">
+<input type="file" accept=".txt,text/plain" id="file-msg">
+<span id="name-msg-file">Importer le message depuis un fichier texte</span>
+</label>
 </div>
 
 <label class="field"><span data-i18n="Ton message secret">Ton message secret</span>
@@ -71,17 +95,34 @@
 <summary data-i18n="Signer avec une clé PGP">Signer avec une clé PGP</summary>
 <label class="field"><span data-i18n="Clé privée (format ASCII)">Clé privée (format ASCII)</span>
 <textarea id="pgp-priv" spellcheck="false" placeholder="-----BEGIN PGP PRIVATE KEY BLOCK-----"></textarea></label>
+<label class="drop" id="drop-pgp-priv">
+<input type="file" accept=".asc,.pgp,.key,.txt" id="file-pgp-priv">
+<span id="name-pgp-priv" data-i18n="Importer une clé PGP depuis un fichier (.asc, .pgp)">Importer une clé PGP depuis un fichier (.asc, .pgp)</span>
+</label>
 <label class="field"><span data-i18n="Phrase secrète de la clé">Phrase secrète de la clé</span>
 <input type="password" id="pgp-pass" autocomplete="off" spellcheck="false"></label>
 <label class="opt"><input type="checkbox" class="show-pw" data-target="pgp-pass"> <span data-i18n="Afficher le mot de passe">Afficher le mot de passe</span></label>
 <p class="hint" data-i18n="Ton destinataire pourra prouver que le message vient de toi avec ta clé publique.">Ton destinataire pourra prouver que le message vient de toi avec ta clé publique.</p>
+<p class="hint" data-i18n="La signature prouve seulement que le message vient de toi : elle ne le cache pas. Pour qu'il reste secret, ajoute aussi un mot de passe ci-dessus — sans lui, le texte reste en clair dans le support, lisible par qui l’examine.">La signature prouve seulement que le message vient de toi : elle ne le cache pas. Pour qu'il reste secret, ajoute aussi un mot de passe ci-dessus — sans lui, le texte reste en clair dans le support, lisible par qui l’examine.</p>
+<p class="hint bad" id="pgp-clear-warn" hidden data-i18n="Attention : une clé est renseignée mais pas de mot de passe. Ce message signé restera lisible en clair dans le support.">Attention : une clé est renseignée mais pas de mot de passe. Ce message signé restera lisible en clair dans le support.</p>
 <button class="btn alt" type="button" id="gen" data-i18n="Générer une paire de clés">Générer une paire de clés</button>
 <p class="hint" id="gen-msg" aria-live="polite"></p>
 <div id="gen-box" hidden>
 <label class="field"><span data-i18n="Clé publique à transmettre">Clé publique à transmettre</span>
 <textarea id="gen-pub" readonly></textarea></label>
-<p class="hint" data-i18n="La clé privée est déjà remplie plus haut, sans phrase secrète. Copie-la et garde-la en lieu sûr.">La clé privée est déjà remplie plus haut, sans phrase secrète. Copie-la et garde-la en lieu sûr.</p>
+<p class="hint bad" data-i18n="La clé privée est générée sans phrase secrète, pour pouvoir l’essayer tout de suite : quiconque la récupère peut signer à ta place. Ajoute une phrase secrète dans le champ ci-dessus avant de la garder, ou conserve-la dans un endroit sûr (gestionnaire de mots de passe, coffre chiffré).">La clé privée est générée sans phrase secrète, pour pouvoir l’essayer tout de suite : quiconque la récupère peut signer à ta place. Ajoute une phrase secrète dans le champ ci-dessus avant de la garder, ou conserve-la dans un endroit sûr (gestionnaire de mots de passe, coffre chiffré).</p>
 </div>
+</details>
+
+<details>
+<summary data-i18n="Chiffrer aussi pour un destinataire (PGP)">Chiffrer aussi pour un destinataire (PGP)</summary>
+<label class="field"><span data-i18n="Clé publique du destinataire (format ASCII)">Clé publique du destinataire (format ASCII)</span>
+<textarea id="pgp-enc-pub" spellcheck="false" placeholder="-----BEGIN PGP PUBLIC KEY BLOCK-----"></textarea></label>
+<label class="drop" id="drop-pgp-enc-pub">
+<input type="file" accept=".asc,.pgp,.key,.txt" id="file-pgp-enc-pub">
+<span id="name-pgp-enc-pub" data-i18n="Importer une clé PGP depuis un fichier (.asc, .pgp)">Importer une clé PGP depuis un fichier (.asc, .pgp)</span>
+</label>
+<p class="hint" data-i18n="Seul le détenteur de la clé privée correspondante pourra lire le message, même sans mot de passe. Indépendant de la signature ci-dessus : tu peux chiffrer, signer, ou les deux.">Seul le détenteur de la clé privée correspondante pourra lire le message, même sans mot de passe. Indépendant de la signature ci-dessus : tu peux chiffrer, signer, ou les deux.</p>
 </details>
 
 <div class="row">
@@ -131,9 +172,20 @@
 <input type="file" accept="image/*,.tif,.tiff" id="file-r">
 <span id="name-r">Dépose l’image reçue ici, ou touche pour la choisir</span>
 </label>
+<details>
+<summary data-i18n="Répartir les pixels selon une clé">Répartir les pixels selon une clé</summary>
+<label class="field"><span data-i18n="Clé de répartition">Clé de répartition</span>
+<input type="password" id="rk-r" autocomplete="off" spellcheck="false"></label>
+<label class="opt"><input type="checkbox" class="show-pw" data-target="rk-r"> <span data-i18n="Afficher le mot de passe">Afficher le mot de passe</span></label>
+<p class="hint" data-i18n="Nécessaire seulement si l’expéditeur a utilisé une répartition par clé pour cacher ce message (même section, côté « Cacher »).">Nécessaire seulement si l’expéditeur a utilisé une répartition par clé pour cacher ce message (même section, côté « Cacher »).</p>
+</details>
 </div>
 <label class="field" id="sup-r-text-box" hidden><span data-i18n="Texte reçu">Texte reçu</span>
 <textarea id="txt-in" placeholder="Colle ici le texte reçu" data-i18n-placeholder="Colle ici le texte reçu"></textarea></label>
+<label class="drop" id="drop-txt-file-box" hidden>
+<input type="file" accept=".txt,text/plain" id="file-txt">
+<span id="name-txt-file">Importer le texte reçu depuis un fichier</span>
+</label>
 
 <label class="field"><span data-i18n="Mot de passe (si le message est chiffré)">Mot de passe (si le message est chiffré)</span>
 <input type="password" id="pw-r" autocomplete="off" spellcheck="false"></label>
@@ -142,6 +194,23 @@
 <summary data-i18n="Vérifier une signature PGP">Vérifier une signature PGP</summary>
 <label class="field"><span data-i18n="Clé publique de l’expéditeur">Clé publique de l’expéditeur</span>
 <textarea id="pgp-pub" spellcheck="false" placeholder="-----BEGIN PGP PUBLIC KEY BLOCK-----"></textarea></label>
+<label class="drop" id="drop-pgp-pub">
+<input type="file" accept=".asc,.pgp,.key,.txt" id="file-pgp-pub">
+<span id="name-pgp-pub" data-i18n="Importer une clé PGP depuis un fichier (.asc, .pgp)">Importer une clé PGP depuis un fichier (.asc, .pgp)</span>
+</label>
+</details>
+<details>
+<summary data-i18n="Déchiffrer avec ma clé privée PGP">Déchiffrer avec ma clé privée PGP</summary>
+<label class="field"><span data-i18n="Ma clé privée (format ASCII)">Ma clé privée (format ASCII)</span>
+<textarea id="pgp-dec-priv" spellcheck="false" placeholder="-----BEGIN PGP PRIVATE KEY BLOCK-----"></textarea></label>
+<label class="drop" id="drop-pgp-dec-priv">
+<input type="file" accept=".asc,.pgp,.key,.txt" id="file-pgp-dec-priv">
+<span id="name-pgp-dec-priv" data-i18n="Importer une clé PGP depuis un fichier (.asc, .pgp)">Importer une clé PGP depuis un fichier (.asc, .pgp)</span>
+</label>
+<label class="field"><span data-i18n="Phrase secrète de la clé">Phrase secrète de la clé</span>
+<input type="password" id="pgp-dec-pass" autocomplete="off" spellcheck="false"></label>
+<label class="opt"><input type="checkbox" class="show-pw" data-target="pgp-dec-pass"> <span data-i18n="Afficher le mot de passe">Afficher le mot de passe</span></label>
+<p class="hint" data-i18n="Nécessaire seulement si l’expéditeur a chiffré le message avec ta clé publique, en plus (ou à la place) du mot de passe.">Nécessaire seulement si l’expéditeur a chiffré le message avec ta clé publique, en plus (ou à la place) du mot de passe.</p>
 </details>
 <div class="row">
 <button class="btn" id="go-r" type="button" disabled data-i18n="Révéler le message">Révéler le message</button>
@@ -151,16 +220,22 @@
 <pre id="txt" aria-hidden="true"></pre>
 <span class="sr" id="sr"></span>
 <p class="hint" id="sig-res"></p>
+<div class="row" id="file-r-box" hidden>
+<button class="btn" id="dl-r" type="button" data-i18n="Enregistrer le fichier">Enregistrer le fichier</button>
+</div>
 </div>
 </section>
 
 <p class="note" data-i18n="Tout se passe dans ton navigateur : l’image et le texte ne partent nulle part. Kryptik range chaque bit du message dans le dernier bit des canaux rouge, vert et bleu des pixels, puis enregistre le résultat sans perte.">Tout se passe dans ton navigateur : l’image et le texte ne partent nulle part. Kryptik range chaque bit du message dans le dernier bit des canaux rouge, vert et bleu des pixels, puis enregistre le résultat sans perte.</p>
-<footer>© 2026 Hansarmark · <span data-i18n="Licence">Licence</span> <a href="LICENSE.txt">Apache-2.0</a> · <span data-i18n="Police">Police</span> Anta (SIL OFL 1.1) · <a href="vendor/openpgp.LICENSE.txt">OpenPGP.js</a> (LGPL-3.0)</footer>
-<!-- Mettre le site d'Hansarmark quand il y en aura un (si un jour) -->
 </main>
+<footer id="site-footer"></footer>
+</div>
+</div>
 <script src="vendor/openpgp.min.js"></script>
 <script src="js/wordlist.js"></script>
+<script src="js/layout.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/settings.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
