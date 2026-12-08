@@ -12,22 +12,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
 <meta name="description" content="Documentation de Kryptik : cacher et révéler un message dans une image.">
 <title data-i18n="Documentation — Kryptik">Documentation — Kryptik</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<main class="wide">
-<header class="bar">
-<a class="brand" href="index.html"><img src="favicon.svg" alt="" width="44" height="44"><span>Kryptik</span></a>
-<nav aria-label="Principal" data-i18n-aria-label="Principal"><a href="index.html" data-i18n="Outil">Outil</a><a href="docs.html" aria-current="page" data-i18n="Documentation">Documentation</a></nav>
-<label class="lang" id="lang-box" hidden><span data-i18n="Langue">Langue</span> <select id="lang"></select></label>
-</header>
-
+<body data-page="docs">
+<a class="skip" href="#main" data-i18n="Aller au contenu">Aller au contenu</a>
+<div class="shell">
+<div id="site-nav"></div>
+<div class="main-col">
+<main class="content wide" id="main" tabindex="-1">
 <h1 class="page" data-i18n="Documentation">Documentation</h1>
 <div class="docs">
 <nav class="toc" aria-label="Navigation rapide" data-i18n-aria-label="Navigation rapide">
@@ -37,8 +38,9 @@
 <li><a href="#supports" data-i18n="Supports">Supports</a></li>
 <li><a href="#longueur" data-i18n="Longueur du message">Longueur du message</a></li>
 <li><a href="#mot-de-passe" data-i18n="Mot de passe">Mot de passe</a></li>
-<li><a href="#pgp" data-i18n="Signature PGP">Signature PGP</a></li>
+<li><a href="#pgp" data-i18n="PGP : signer et chiffrer">PGP : signer et chiffrer</a></li>
 <li><a href="#formats" data-i18n="Formats de fichier">Formats de fichier</a></li>
+<li><a href="#fichiers" data-i18n="Cacher un fichier">Cacher un fichier</a></li>
 <li><a href="#destruction" data-i18n="Ce qui détruit le message">Ce qui détruit le message</a></li>
 <li><a href="#securite" data-i18n="Limites de sécurité">Limites de sécurité</a></li>
 <li><a href="#technique" data-i18n="Format technique">Format technique</a></li>
@@ -67,6 +69,7 @@
 <li data-i18n="Caractères invisibles : le message se glisse, caractère par caractère, dans un texte que tu écris toi-même ; ce texte reste visible et lisible tel quel. C’est le support le plus faible : il ne résiste pas à quelqu’un qui colle le texte dans un outil montrant les caractères invisibles, ni à une retranscription à la main. À réserver à une note ou un document, pas à un texte qui sera vérifié de près.">Caractères invisibles : le message se glisse, caractère par caractère, dans un texte que tu écris toi-même ; ce texte reste visible et lisible tel quel. C’est le support le plus faible : il ne résiste pas à quelqu’un qui colle le texte dans un outil montrant les caractères invisibles, ni à une retranscription à la main. À réserver à une note ou un document, pas à un texte qui sera vérifié de près.</li>
 </ul>
 <p data-i18n="Le mot de passe et la signature PGP fonctionnent à l’identique sur les trois supports : c’est toujours le même message chiffré et/ou signé qui est caché, seule la manière de le transporter change.">Le mot de passe et la signature PGP fonctionnent à l’identique sur les trois supports : c’est toujours le même message chiffré et/ou signé qui est caché, seule la manière de le transporter change.</p>
+<p data-i18n="Pour le support « Mots », le message à cacher et le texte reçu à révéler peuvent aussi venir d’un fichier texte (.txt), par glisser-déposer ou en touchant la zone prévue, plutôt que de taper ou coller un long texte à la main.">Pour le support « Mots », le message à cacher et le texte reçu à révéler peuvent aussi venir d’un fichier texte (.txt), par glisser-déposer ou en touchant la zone prévue, plutôt que de taper ou coller un long texte à la main.</p>
 </section>
 <section id="longueur">
 <h2 data-i18n="Quelle longueur de message ?">Quelle longueur de message ?</h2>
@@ -77,11 +80,14 @@
 <h2 data-i18n="Mot de passe">Mot de passe</h2>
 <p data-i18n="Il chiffre le message en AES-256-GCM, avec une clé dérivée par PBKDF2-SHA-256 (600 000 itérations). Sans lui, le message est illisible, et s’il est perdu personne ne peut le retrouver. Sans mot de passe, n’importe qui qui charge l’image dans Kryptik lit le message.">Il chiffre le message en AES-256-GCM, avec une clé dérivée par PBKDF2-SHA-256 (600 000 itérations). Sans lui, le message est illisible, et s’il est perdu personne ne peut le retrouver. Sans mot de passe, n’importe qui qui charge l’image dans Kryptik lit le message.</p>
 <p data-i18n="La case « Afficher le mot de passe » permet de vérifier ce que tu as tapé avant de cacher le message.">La case « Afficher le mot de passe » permet de vérifier ce que tu as tapé avant de cacher le message.</p>
+<p data-i18n="Avec un mot de passe, l’en-tête (le signal « chiffré », la longueur annoncée) est lui aussi authentifié par le chiffrement, via l’AAD d’AES-GCM : le modifier sans la clé fait échouer le déchiffrement, plutôt que de passer inaperçu. Sans mot de passe, cet en-tête n’est pas protégé, comme le reste du message.">Avec un mot de passe, l’en-tête (le signal « chiffré », la longueur annoncée) est lui aussi authentifié par le chiffrement, via l’AAD d’AES-GCM : le modifier sans la clé fait échouer le déchiffrement, plutôt que de passer inaperçu. Sans mot de passe, cet en-tête n’est pas protégé, comme le reste du message.</p>
 </section>
 <section id="pgp">
-<h2 data-i18n="Signature PGP">Signature PGP</h2>
+<h2 data-i18n="PGP : signer et chiffrer">PGP : signer et chiffrer</h2>
 <p data-i18n="Elle prouve que le message vient bien de toi. Colle ta clé privée (ou génère une paire) : la clé privée ne quitte jamais ton navigateur. Ton destinataire colle ta clé publique dans l’onglet « Révéler » et Kryptik indique si la signature est valide.">Elle prouve que le message vient bien de toi. Colle ta clé privée (ou génère une paire) : la clé privée ne quitte jamais ton navigateur. Ton destinataire colle ta clé publique dans l’onglet « Révéler » et Kryptik indique si la signature est valide.</p>
-<p data-i18n="Une paire générée par Kryptik n’a pas de phrase secrète : copie la clé privée et garde-la en lieu sûr.">Une paire générée par Kryptik n’a pas de phrase secrète : copie la clé privée et garde-la en lieu sûr.</p>
+<p data-i18n="La signature et le chiffrement sont deux choses différentes : signer ne cache rien. Si tu remplis la clé privée sans mot de passe, le message reste lisible en clair dans le support — seule son origine est garantie. Pour qu’il soit aussi caché, ajoute un mot de passe (section précédente) : c’est lui, et lui seul, qui déclenche le chiffrement AES-256.">La signature et le chiffrement sont deux choses différentes : signer ne cache rien. Si tu remplis la clé privée sans mot de passe, le message reste lisible en clair dans le support — seule son origine est garantie. Pour qu’il soit aussi caché, ajoute un mot de passe (section précédente) : c’est lui, et lui seul, qui déclenche le chiffrement AES-256.</p>
+<p data-i18n="Une paire générée par Kryptik n’a pas de phrase secrète, pour pouvoir l’essayer tout de suite : quiconque récupère cette clé privée peut signer à ta place. Avant de t’en servir pour de vrai, ajoute-lui une phrase secrète ou garde-la dans un endroit sûr (gestionnaire de mots de passe, coffre chiffré).">Une paire générée par Kryptik n’a pas de phrase secrète, pour pouvoir l’essayer tout de suite : quiconque récupère cette clé privée peut signer à ta place. Avant de t’en servir pour de vrai, ajoute-lui une phrase secrète ou garde-la dans un endroit sûr (gestionnaire de mots de passe, coffre chiffré).</p>
+<p data-i18n="Pour vraiment cacher le message sans mot de passe partagé, l’onglet « Cacher » propose aussi « Chiffrer aussi pour un destinataire (PGP) » : colle la clé publique de ton destinataire, et lui seul pourra le lire, avec sa clé privée. Ce chiffrement est indépendant de la signature : tu peux chiffrer, signer, ou les deux à la fois. Côté « Révéler », le destinataire colle sa propre clé privée (et sa phrase secrète si elle en a une) dans « Déchiffrer avec ma clé privée PGP ».">Pour vraiment cacher le message sans mot de passe partagé, l’onglet « Cacher » propose aussi « Chiffrer aussi pour un destinataire (PGP) » : colle la clé publique de ton destinataire, et lui seul pourra le lire, avec sa clé privée. Ce chiffrement est indépendant de la signature : tu peux chiffrer, signer, ou les deux à la fois. Côté « Révéler », le destinataire colle sa propre clé privée (et sa phrase secrète si elle en a une) dans « Déchiffrer avec ma clé privée PGP ».</p>
 </section>
 <section id="formats">
 <h2 data-i18n="Formats de fichier">Formats de fichier</h2>
@@ -91,28 +97,37 @@
 <li data-i18n="JPEG, GIF, AVIF : ils effaceraient le message. Kryptik enregistre un PNG portant l’extension d’origine, que certaines applis peuvent recompresser.">JPEG, GIF, AVIF : ils effaceraient le message. Kryptik enregistre un PNG portant l’extension d’origine, que certaines applis peuvent recompresser.</li>
 </ul>
 </section>
+<section id="fichiers">
+<h2 data-i18n="Cacher un fichier">Cacher un fichier</h2>
+<p data-i18n="L’onglet « Cacher », support « Image », propose aussi « Cacher un fichier » : à la place du message texte, dépose n’importe quel fichier (photo, document, archive…). Il est caché tel quel, avec son nom et son type, et ton destinataire le récupère et l’enregistre depuis l’onglet « Révéler ». Le mot de passe et la clé de répartition fonctionnent à l’identique qu’avec un message texte.">L’onglet « Cacher », support « Image », propose aussi « Cacher un fichier » : à la place du message texte, dépose n’importe quel fichier (photo, document, archive…). Il est caché tel quel, avec son nom et son type, et ton destinataire le récupère et l’enregistre depuis l’onglet « Révéler ». Le mot de passe et la clé de répartition fonctionnent à l’identique qu’avec un message texte.</p>
+<p data-i18n="Cette fonction est réservée au support « Image » et ne se combine pas, dans cette version, avec la signature ou le chiffrement PGP : choisir un fichier masque les réglages PGP de l’onglet « Cacher ».">Cette fonction est réservée au support « Image » et ne se combine pas, dans cette version, avec la signature ou le chiffrement PGP : choisir un fichier masque les réglages PGP de l’onglet « Cacher ».</p>
+</section>
 <section id="destruction">
 <h2 data-i18n="Ce qui détruit le message">Ce qui détruit le message</h2>
-<p data-i18n="Capture d’écran, redimensionnement, rotation, filtre, recompression par une messagerie ou un réseau social. Une image transparente garde son fond : Kryptik n’ajoute jamais de fond blanc (sauf si tu enregistres en BMP, qui n’a pas de transparence). Le message n’est écrit que dans les pixels totalement opaques : les zones transparentes ou semi-transparentes ne portent rien et restent intactes. Mais si une autre appli aplatit l’image, le message peut disparaître avec eux.">Capture d’écran, redimensionnement, rotation, filtre, recompression par une messagerie ou un réseau social. Une image transparente garde son fond : Kryptik n’ajoute jamais de fond blanc (sauf si tu enregistres en BMP, qui n’a pas de transparence). Le message n’est écrit que dans les pixels totalement opaques : les zones transparentes ou semi-transparentes ne portent rien et restent intactes. Mais si une autre appli aplatit l’image, le message peut disparaître avec eux.</p>
+<p data-i18n="Capture d’écran, redimensionnement, rotation, filtre, recompression par une messagerie ou un réseau social. Une image transparente garde son fond : Kryptik n’ajoute jamais de fond blanc (sauf si tu enregistres en BMP, qui n’a pas de transparence). Le message n’est écrit que dans les pixels opaques : les zones transparentes ou nettement semi-transparentes ne portent rien et restent intactes. Mais si une autre appli aplatit l’image, le message peut disparaître avec eux.">Capture d’écran, redimensionnement, rotation, filtre, recompression par une messagerie ou un réseau social. Une image transparente garde son fond : Kryptik n’ajoute jamais de fond blanc (sauf si tu enregistres en BMP, qui n’a pas de transparence). Le message n’est écrit que dans les pixels opaques : les zones transparentes ou nettement semi-transparentes ne portent rien et restent intactes. Mais si une autre appli aplatit l’image, le message peut disparaître avec eux.</p>
 <p data-i18n="Pour « Mots », changer un seul mot ou l’ordre des mots détruit le message. Pour « Caractères invisibles », la plupart des messageries et traitements de texte conservent les caractères invisibles lors d’un copier-coller, mais certains formulaires web, ou le fait de retaper le texte à la main, les suppriment.">Pour « Mots », changer un seul mot ou l’ordre des mots détruit le message. Pour « Caractères invisibles », la plupart des messageries et traitements de texte conservent les caractères invisibles lors d’un copier-coller, mais certains formulaires web, ou le fait de retaper le texte à la main, les suppriment.</p>
 </section>
 <section id="securite">
 <h2 data-i18n="Limites de sécurité">Limites de sécurité</h2>
-<p data-i18n="Kryptik cache le message à l’œil, pas face à une analyse statistique des pixels. Pour un secret important, mets toujours un mot de passe.">Kryptik cache le message à l’œil, pas face à une analyse statistique des pixels. Pour un secret important, mets toujours un mot de passe.</p>
+<p data-i18n="Kryptik cache le message à l’œil, pas forcément face à une analyse statistique des pixels. Pour un secret important, mets toujours un mot de passe.">Kryptik cache le message à l’œil, pas forcément face à une analyse statistique des pixels. Pour un secret important, mets toujours un mot de passe.</p>
+<p data-i18n="Par défaut, les octets du message suivent les pixels opaques dans l’ordre : une analyse qui compare les statistiques du début et de la fin de l’image peut repérer que seule une partie a été modifiée. Le support « Image » propose une « Clé de répartition » (facultative) : avec elle, ces octets sont éparpillés pseudo-aléatoirement dans toute l’image plutôt que regroupés au début, ce qui rend ce genre d’analyse plus difficile. L’en-tête (9 premiers octets) reste toujours au même endroit : sa présence ou son absence ne dépend pas de la clé de répartition.">Par défaut, les octets du message suivent les pixels opaques dans l’ordre : une analyse qui compare les statistiques du début et de la fin de l’image peut repérer que seule une partie a été modifiée. Le support « Image » propose une « Clé de répartition » (facultative) : avec elle, ces octets sont éparpillés pseudo-aléatoirement dans toute l’image plutôt que regroupés au début, ce qui rend ce genre d’analyse plus difficile. L’en-tête (9 premiers octets) reste toujours au même endroit : sa présence ou son absence ne dépend pas de la clé de répartition.</p>
 <p data-i18n="Le support « Mots » cache le message à la lecture, pas à une analyse qui reconnaîtrait un encodage dans la longueur ou la source du texte. Le support « Caractères invisibles » est le plus faible des trois : il se voit immédiatement si quelqu’un inspecte le texte caractère par caractère, par exemple en le collant dans un éditeur qui les affiche. Dans les deux cas, mets toujours un mot de passe pour un secret important : le support ne fait que cacher le message, le mot de passe le protège.">Le support « Mots » cache le message à la lecture, pas à une analyse qui reconnaîtrait un encodage dans la longueur ou la source du texte. Le support « Caractères invisibles » est le plus faible des trois : il se voit immédiatement si quelqu’un inspecte le texte caractère par caractère, par exemple en le collant dans un éditeur qui les affiche. Dans les deux cas, mets toujours un mot de passe pour un secret important : le support ne fait que cacher le message, le mot de passe le protège.</p>
 </section>
 <section id="technique">
 <h2 data-i18n="Format technique">Format technique</h2>
-<p data-i18n="En-tête de 9 octets : KRY1, un octet de drapeaux (1 = chiffré, 2 = signé), la longueur sur 4 octets, puis les données. Les bits sont écrits dans le bit de poids faible des canaux rouge, vert et bleu des pixels totalement opaques, pixel par pixel ; le canal alpha n’est jamais modifié.">En-tête de 9 octets : KRY1, un octet de drapeaux (1 = chiffré, 2 = signé), la longueur sur 4 octets, puis les données. Les bits sont écrits dans le bit de poids faible des canaux rouge, vert et bleu des pixels totalement opaques, pixel par pixel ; le canal alpha n’est jamais modifié.</p>
+<p data-i18n="En-tête de 9 octets : KRY1, un octet de drapeaux (1 = chiffré AES-256, 2 = signé PGP, 4 = chiffré PGP pour un destinataire, 8 = pixels répartis par clé, 16 = contenu un fichier plutôt qu’un texte), la longueur sur 4 octets, puis les données. Les bits sont écrits dans le bit de poids faible des canaux rouge, vert et bleu des pixels opaques (alpha ≥ 250 sur 255, une petite marge qui couvre les arrondis de gestion des couleurs du navigateur sur certaines images) ; le canal alpha n’est jamais modifié.">En-tête de 9 octets : KRY1, un octet de drapeaux (1 = chiffré AES-256, 2 = signé PGP, 4 = chiffré PGP pour un destinataire, 8 = pixels répartis par clé, 16 = contenu un fichier plutôt qu’un texte), la longueur sur 4 octets, puis les données. Les bits sont écrits dans le bit de poids faible des canaux rouge, vert et bleu des pixels opaques (alpha ≥ 250 sur 255, une petite marge qui couvre les arrondis de gestion des couleurs du navigateur sur certaines images) ; le canal alpha n’est jamais modifié.</p>
+<p data-i18n="Un fichier caché commence par 2 octets pour la longueur de son nom, le nom en UTF-8, 1 octet pour la longueur de son type MIME, le type en UTF-8, puis ses octets bruts. Cette enveloppe prend la place du texte dans la suite normale (mot de passe, clé de répartition) ; elle n’est jamais combinée avec la signature ou le chiffrement PGP.">Un fichier caché commence par 2 octets pour la longueur de son nom, le nom en UTF-8, 1 octet pour la longueur de son type MIME, le type en UTF-8, puis ses octets bruts. Cette enveloppe prend la place du texte dans la suite normale (mot de passe, clé de répartition) ; elle n’est jamais combinée avec la signature ou le chiffrement PGP.</p>
+<p data-i18n="Pour le support « Image », l’en-tête occupe toujours les 9 premiers octets des pixels opaques, dans l’ordre. Sans clé de répartition (drapeau 8 absent), les octets du message suivent directement, eux aussi dans l’ordre. Avec une clé de répartition, leurs positions parmi les pixels restants sont tirées pseudo-aléatoirement (HMAC-SHA256 en mode compteur, tirage de Durstenfeld) à partir de cette clé : la même clé redonne toujours le même tirage, ce qui permet de révéler le message sans rien stocker de plus dans l’image.">Pour le support « Image », l’en-tête occupe toujours les 9 premiers octets des pixels opaques, dans l’ordre. Sans clé de répartition (drapeau 8 absent), les octets du message suivent directement, eux aussi dans l’ordre. Avec une clé de répartition, leurs positions parmi les pixels restants sont tirées pseudo-aléatoirement (HMAC-SHA256 en mode compteur, tirage de Durstenfeld) à partir de cette clé : la même clé redonne toujours le même tirage, ce qui permet de révéler le message sans rien stocker de plus dans l’image.</p>
 <p data-i18n="Le même en-tête sert de base aux trois supports. Pour « Mots », chaque mot d’une liste fixe de 2048 mots porte 11 bits (liste BIP-0039, domaine public) ; un bourrage aléatoire complète toujours la sortie à 140 mots au minimum. Pour « Caractères invisibles », chaque bit est un caractère U+200B ou U+200C, réparti dans le texte porteur.">Le même en-tête sert de base aux trois supports. Pour « Mots », chaque mot d’une liste fixe de 2048 mots porte 11 bits (liste BIP-0039, domaine public) ; un bourrage aléatoire complète toujours la sortie à 140 mots au minimum. Pour « Caractères invisibles », chaque bit est un caractère U+200B ou U+200C, réparti dans le texte porteur.</p>
 </section>
 <section id="confidentialite">
 <h2 data-i18n="Confidentialité">Confidentialité</h2>
 <p data-i18n="Tout se passe dans ton navigateur : aucun envoi, aucun cookie. Tout ce que tu saisis (message, mots de passe, clés) et les images que tu charges sont effacés quand tu fermes l’onglet, et le bouton « Supprimer l’image » les efface immédiatement. Seul le choix de langue est gardé dans ce navigateur. Le code est sous licence Apache-2.0.">Tout se passe dans ton navigateur : aucun envoi, aucun cookie. Tout ce que tu saisis (message, mots de passe, clés) et les images que tu charges sont effacés quand tu fermes l’onglet, et le bouton « Supprimer l’image » les efface immédiatement. Seul le choix de langue est gardé dans ce navigateur. Le code est sous licence Apache-2.0.</p>
+<p data-i18n="Ce comportement se règle dans le panneau ⚙ de la barre latérale (menu ☰ sur mobile), à côté du choix de langue : décoche « Tout effacer en quittant la page » si tu préfères retrouver ton brouillon en revenant, par exemple depuis cette documentation. Le réglage lui-même est gardé dans ce navigateur, comme le choix de langue.">Ce comportement se règle dans le panneau ⚙ de la barre latérale (menu ☰ sur mobile), à côté du choix de langue : décoche « Tout effacer en quittant la page » si tu préfères retrouver ton brouillon en revenant, par exemple depuis cette documentation. Le réglage lui-même est gardé dans ce navigateur, comme le choix de langue.</p>
 <section id="hebergement">
 <h2 data-i18n="Hébergement">Hébergement</h2>
 <p data-i18n="Kryptik est un site 100 % statique, servi par GitHub Pages en HTTPS, ce que le chiffrement du navigateur (Web Crypto) exige : rien d’autre à configurer.">Kryptik est un site 100 % statique, servi par GitHub Pages en HTTPS, ce que le chiffrement du navigateur (Web Crypto) exige : rien d’autre à configurer.</p>
-<p data-i18n="Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale.">Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale.</p>
+<p data-i18n="Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale. L’adresse du site suit la forme https://&lt;compte&gt;.github.io/&lt;dépôt&gt;/.">Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale.</p>
 </section>
 <section id="contribuer">
 <h2 data-i18n="Contribuer et traduire">Contribuer et traduire</h2>
@@ -121,10 +136,13 @@
 </section>
 </div>
 </div>
-<footer>© 2026 Hansarmark · <span data-i18n="Licence">Licence</span> <a href="LICENSE.txt">Apache-2.0</a> · <span data-i18n="Police">Police</span> Anta (SIL OFL 1.1) · <a href="vendor/openpgp.LICENSE.txt">OpenPGP.js</a> (LGPL-3.0)</footer>
-<!-- Mettre le site d'Hansarmark quand il y en aura un (si un jour) -->
 </main>
+<footer id="site-footer"></footer>
+</div>
+</div>
+<script src="js/layout.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/settings.js"></script>
 <script src="js/docs.js"></script>
 </body>
 </html>

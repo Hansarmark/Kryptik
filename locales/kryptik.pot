@@ -4,23 +4,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: \n"
 "X-Native-Name: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
 
 #: public/index.html
 msgid "Kryptik — cache un message dans une image"
 msgstr ""
 
 #: public/index.html
+msgid "Aller au contenu"
+msgstr ""
+
+#: public/index.html
 msgid "Clique pour brouiller"
-msgstr ""
-
-#: public/index.html
-msgid "Lire la documentation"
-msgstr ""
-
-#: public/index.html
-msgid "Langue"
 msgstr ""
 
 #: public/index.html
@@ -52,6 +46,38 @@ msgid "Caractères invisibles"
 msgstr ""
 
 #: public/index.html
+msgid "Répartir les pixels selon une clé"
+msgstr ""
+
+#: public/index.html
+msgid "Clé de répartition"
+msgstr ""
+
+#: public/index.html
+msgid "Afficher le mot de passe"
+msgstr ""
+
+#: public/index.html
+msgid "Avec cette clé, les octets du message sont éparpillés dans l’image au lieu de se suivre : une analyse statistique des pixels modifiés a plus de mal à les repérer. Redonne exactement la même clé pour révéler le message. Ce n’est pas un mot de passe qui protège le contenu : utilise aussi un mot de passe pour ça."
+msgstr ""
+
+#: public/index.html
+msgid "Cacher un fichier (au lieu d’un message texte)"
+msgstr ""
+
+#: public/index.html
+msgid "Dépose un fichier ici, ou touche pour en choisir un"
+msgstr ""
+
+#: public/index.html
+msgid "Remplace le message texte ci-dessous : le fichier est caché tel quel, avec son nom et son type. Le mot de passe et la répartition des pixels restent utilisables ; la signature et le chiffrement PGP, pas dans cette version."
+msgstr ""
+
+#: public/index.html
+msgid "Retirer le fichier"
+msgstr ""
+
+#: public/index.html
 msgid "Texte porteur"
 msgstr ""
 
@@ -76,10 +102,6 @@ msgid "Mot de passe (facultatif)"
 msgstr ""
 
 #: public/index.html
-msgid "Afficher le mot de passe"
-msgstr ""
-
-#: public/index.html
 msgid "Avec un mot de passe, le message est aussi chiffré (AES-256)."
 msgstr ""
 
@@ -92,11 +114,23 @@ msgid "Clé privée (format ASCII)"
 msgstr ""
 
 #: public/index.html
+msgid "Importer une clé PGP depuis un fichier (.asc, .pgp)"
+msgstr ""
+
+#: public/index.html
 msgid "Phrase secrète de la clé"
 msgstr ""
 
 #: public/index.html
 msgid "Ton destinataire pourra prouver que le message vient de toi avec ta clé publique."
+msgstr ""
+
+#: public/index.html
+msgid "La signature prouve seulement que le message vient de toi : elle ne le cache pas. Pour qu'il reste secret, ajoute aussi un mot de passe ci-dessus — sans lui, le texte reste en clair dans le support, lisible par qui l’examine."
+msgstr ""
+
+#: public/index.html
+msgid "Attention : une clé est renseignée mais pas de mot de passe. Ce message signé restera lisible en clair dans le support."
 msgstr ""
 
 #: public/index.html
@@ -108,7 +142,19 @@ msgid "Clé publique à transmettre"
 msgstr ""
 
 #: public/index.html
-msgid "La clé privée est déjà remplie plus haut, sans phrase secrète. Copie-la et garde-la en lieu sûr."
+msgid "La clé privée est générée sans phrase secrète, pour pouvoir l’essayer tout de suite : quiconque la récupère peut signer à ta place. Ajoute une phrase secrète dans le champ ci-dessus avant de la garder, ou conserve-la dans un endroit sûr (gestionnaire de mots de passe, coffre chiffré)."
+msgstr ""
+
+#: public/index.html
+msgid "Chiffrer aussi pour un destinataire (PGP)"
+msgstr ""
+
+#: public/index.html
+msgid "Clé publique du destinataire (format ASCII)"
+msgstr ""
+
+#: public/index.html
+msgid "Seul le détenteur de la clé privée correspondante pourra lire le message, même sans mot de passe. Indépendant de la signature ci-dessus : tu peux chiffrer, signer, ou les deux."
 msgstr ""
 
 #: public/index.html
@@ -176,6 +222,10 @@ msgid "Partager"
 msgstr ""
 
 #: public/index.html
+msgid "Nécessaire seulement si l’expéditeur a utilisé une répartition par clé pour cacher ce message (même section, côté « Cacher »)."
+msgstr ""
+
+#: public/index.html
 msgid "Texte reçu"
 msgstr ""
 
@@ -196,6 +246,18 @@ msgid "Clé publique de l’expéditeur"
 msgstr ""
 
 #: public/index.html
+msgid "Déchiffrer avec ma clé privée PGP"
+msgstr ""
+
+#: public/index.html
+msgid "Ma clé privée (format ASCII)"
+msgstr ""
+
+#: public/index.html
+msgid "Nécessaire seulement si l’expéditeur a chiffré le message avec ta clé publique, en plus (ou à la place) du mot de passe."
+msgstr ""
+
+#: public/index.html
 msgid "Révéler le message"
 msgstr ""
 
@@ -203,24 +265,8 @@ msgstr ""
 msgid "Tout se passe dans ton navigateur : l’image et le texte ne partent nulle part. Kryptik range chaque bit du message dans le dernier bit des canaux rouge, vert et bleu des pixels, puis enregistre le résultat sans perte."
 msgstr ""
 
-#: public/index.html
-msgid "Licence"
-msgstr ""
-
-#: public/index.html
-msgid "Police"
-msgstr ""
-
 #: public/docs.html
 msgid "Documentation — Kryptik"
-msgstr ""
-
-#: public/docs.html
-msgid "Principal"
-msgstr ""
-
-#: public/docs.html
-msgid "Outil"
 msgstr ""
 
 #: public/docs.html
@@ -252,11 +298,15 @@ msgid "Mot de passe"
 msgstr ""
 
 #: public/docs.html
-msgid "Signature PGP"
+msgid "PGP : signer et chiffrer"
 msgstr ""
 
 #: public/docs.html
 msgid "Formats de fichier"
+msgstr ""
+
+#: public/docs.html
+msgid "Cacher un fichier"
 msgstr ""
 
 #: public/docs.html
@@ -320,6 +370,10 @@ msgid "Le mot de passe et la signature PGP fonctionnent à l’identique sur les
 msgstr ""
 
 #: public/docs.html
+msgid "Pour le support « Mots », le message à cacher et le texte reçu à révéler peuvent aussi venir d’un fichier texte (.txt), par glisser-déposer ou en touchant la zone prévue, plutôt que de taper ou coller un long texte à la main."
+msgstr ""
+
+#: public/docs.html
 msgid "Quelle longueur de message ?"
 msgstr ""
 
@@ -340,11 +394,23 @@ msgid "La case « Afficher le mot de passe » permet de vérifier ce que tu as t
 msgstr ""
 
 #: public/docs.html
+msgid "Avec un mot de passe, l’en-tête (le signal « chiffré », la longueur annoncée) est lui aussi authentifié par le chiffrement, via l’AAD d’AES-GCM : le modifier sans la clé fait échouer le déchiffrement, plutôt que de passer inaperçu. Sans mot de passe, cet en-tête n’est pas protégé, comme le reste du message."
+msgstr ""
+
+#: public/docs.html
 msgid "Elle prouve que le message vient bien de toi. Colle ta clé privée (ou génère une paire) : la clé privée ne quitte jamais ton navigateur. Ton destinataire colle ta clé publique dans l’onglet « Révéler » et Kryptik indique si la signature est valide."
 msgstr ""
 
 #: public/docs.html
-msgid "Une paire générée par Kryptik n’a pas de phrase secrète : copie la clé privée et garde-la en lieu sûr."
+msgid "La signature et le chiffrement sont deux choses différentes : signer ne cache rien. Si tu remplis la clé privée sans mot de passe, le message reste lisible en clair dans le support — seule son origine est garantie. Pour qu’il soit aussi caché, ajoute un mot de passe (section précédente) : c’est lui, et lui seul, qui déclenche le chiffrement AES-256."
+msgstr ""
+
+#: public/docs.html
+msgid "Une paire générée par Kryptik n’a pas de phrase secrète, pour pouvoir l’essayer tout de suite : quiconque récupère cette clé privée peut signer à ta place. Avant de t’en servir pour de vrai, ajoute-lui une phrase secrète ou garde-la dans un endroit sûr (gestionnaire de mots de passe, coffre chiffré)."
+msgstr ""
+
+#: public/docs.html
+msgid "Pour vraiment cacher le message sans mot de passe partagé, l’onglet « Cacher » propose aussi « Chiffrer aussi pour un destinataire (PGP) » : colle la clé publique de ton destinataire, et lui seul pourra le lire, avec sa clé privée. Ce chiffrement est indépendant de la signature : tu peux chiffrer, signer, ou les deux à la fois. Côté « Révéler », le destinataire colle sa propre clé privée (et sa phrase secrète si elle en a une) dans « Déchiffrer avec ma clé privée PGP »."
 msgstr ""
 
 #: public/docs.html
@@ -360,7 +426,15 @@ msgid "JPEG, GIF, AVIF : ils effaceraient le message. Kryptik enregistre un PNG 
 msgstr ""
 
 #: public/docs.html
-msgid "Capture d’écran, redimensionnement, rotation, filtre, recompression par une messagerie ou un réseau social. Une image transparente garde son fond : Kryptik n’ajoute jamais de fond blanc (sauf si tu enregistres en BMP, qui n’a pas de transparence). Le message n’est écrit que dans les pixels totalement opaques : les zones transparentes ou semi-transparentes ne portent rien et restent intactes. Mais si une autre appli aplatit l’image, le message peut disparaître avec eux."
+msgid "L’onglet « Cacher », support « Image », propose aussi « Cacher un fichier » : à la place du message texte, dépose n’importe quel fichier (photo, document, archive…). Il est caché tel quel, avec son nom et son type, et ton destinataire le récupère et l’enregistre depuis l’onglet « Révéler ». Le mot de passe et la clé de répartition fonctionnent à l’identique qu’avec un message texte."
+msgstr ""
+
+#: public/docs.html
+msgid "Cette fonction est réservée au support « Image » et ne se combine pas, dans cette version, avec la signature ou le chiffrement PGP : choisir un fichier masque les réglages PGP de l’onglet « Cacher »."
+msgstr ""
+
+#: public/docs.html
+msgid "Capture d’écran, redimensionnement, rotation, filtre, recompression par une messagerie ou un réseau social. Une image transparente garde son fond : Kryptik n’ajoute jamais de fond blanc (sauf si tu enregistres en BMP, qui n’a pas de transparence). Le message n’est écrit que dans les pixels opaques : les zones transparentes ou nettement semi-transparentes ne portent rien et restent intactes. Mais si une autre appli aplatit l’image, le message peut disparaître avec eux."
 msgstr ""
 
 #: public/docs.html
@@ -368,7 +442,11 @@ msgid "Pour « Mots », changer un seul mot ou l’ordre des mots détruit le me
 msgstr ""
 
 #: public/docs.html
-msgid "Kryptik cache le message à l’œil, pas face à une analyse statistique des pixels. Pour un secret important, mets toujours un mot de passe."
+msgid "Kryptik cache le message à l’œil, pas forcément face à une analyse statistique des pixels. Pour un secret important, mets toujours un mot de passe."
+msgstr ""
+
+#: public/docs.html
+msgid "Par défaut, les octets du message suivent les pixels opaques dans l’ordre : une analyse qui compare les statistiques du début et de la fin de l’image peut repérer que seule une partie a été modifiée. Le support « Image » propose une « Clé de répartition » (facultative) : avec elle, ces octets sont éparpillés pseudo-aléatoirement dans toute l’image plutôt que regroupés au début, ce qui rend ce genre d’analyse plus difficile. L’en-tête (9 premiers octets) reste toujours au même endroit : sa présence ou son absence ne dépend pas de la clé de répartition."
 msgstr ""
 
 #: public/docs.html
@@ -376,7 +454,15 @@ msgid "Le support « Mots » cache le message à la lecture, pas à une analyse 
 msgstr ""
 
 #: public/docs.html
-msgid "En-tête de 9 octets : KRY1, un octet de drapeaux (1 = chiffré, 2 = signé), la longueur sur 4 octets, puis les données. Les bits sont écrits dans le bit de poids faible des canaux rouge, vert et bleu des pixels totalement opaques, pixel par pixel ; le canal alpha n’est jamais modifié."
+msgid "En-tête de 9 octets : KRY1, un octet de drapeaux (1 = chiffré AES-256, 2 = signé PGP, 4 = chiffré PGP pour un destinataire, 8 = pixels répartis par clé, 16 = contenu un fichier plutôt qu’un texte), la longueur sur 4 octets, puis les données. Les bits sont écrits dans le bit de poids faible des canaux rouge, vert et bleu des pixels opaques (alpha ≥ 250 sur 255, une petite marge qui couvre les arrondis de gestion des couleurs du navigateur sur certaines images) ; le canal alpha n’est jamais modifié."
+msgstr ""
+
+#: public/docs.html
+msgid "Un fichier caché commence par 2 octets pour la longueur de son nom, le nom en UTF-8, 1 octet pour la longueur de son type MIME, le type en UTF-8, puis ses octets bruts. Cette enveloppe prend la place du texte dans la suite normale (mot de passe, clé de répartition) ; elle n’est jamais combinée avec la signature ou le chiffrement PGP."
+msgstr ""
+
+#: public/docs.html
+msgid "Pour le support « Image », l’en-tête occupe toujours les 9 premiers octets des pixels opaques, dans l’ordre. Sans clé de répartition (drapeau 8 absent), les octets du message suivent directement, eux aussi dans l’ordre. Avec une clé de répartition, leurs positions parmi les pixels restants sont tirées pseudo-aléatoirement (HMAC-SHA256 en mode compteur, tirage de Durstenfeld) à partir de cette clé : la même clé redonne toujours le même tirage, ce qui permet de révéler le message sans rien stocker de plus dans l’image."
 msgstr ""
 
 #: public/docs.html
@@ -388,11 +474,15 @@ msgid "Tout se passe dans ton navigateur : aucun envoi, aucun cookie. Tout ce qu
 msgstr ""
 
 #: public/docs.html
+msgid "Ce comportement se règle dans le panneau ⚙ de la barre latérale (menu ☰ sur mobile), à côté du choix de langue : décoche « Tout effacer en quittant la page » si tu préfères retrouver ton brouillon en revenant, par exemple depuis cette documentation. Le réglage lui-même est gardé dans ce navigateur, comme le choix de langue."
+msgstr ""
+
+#: public/docs.html
 msgid "Kryptik est un site 100 % statique, servi par GitHub Pages en HTTPS, ce que le chiffrement du navigateur (Web Crypto) exige : rien d’autre à configurer."
 msgstr ""
 
 #: public/docs.html
-msgid "Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale."
+msgid "Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale. L’adresse du site suit la forme https://&lt;compte&gt;.github.io/&lt;dépôt&gt;/."
 msgstr ""
 
 #: public/docs.html
@@ -403,12 +493,64 @@ msgstr ""
 msgid "Pour ajouter une langue : copie locales/kryptik.pot vers locales/&lt;code&gt;.po, renseigne l’en-tête (Language, X-Native-Name) et traduis les msgstr, à la main ou avec Poedit. La conversion en JSON se fait toute seule dans la CI, et le sélecteur de langue apparaît dès que la langue est prête."
 msgstr ""
 
+#: public/credits.html
+msgid "Kryptik — Crédits"
+msgstr ""
+
+#: public/credits.html
+msgid "Crédits"
+msgstr ""
+
+#: public/credits.html
+msgid "Logiciel"
+msgstr ""
+
+#: public/credits.html
+msgid "Kryptik est un logiciel libre, sous licence Apache-2.0."
+msgstr ""
+
+#: public/credits.html
+msgid "Composants"
+msgstr ""
+
+#: public/credits.html
+msgid "signature et chiffrement OpenPGP"
+msgstr ""
+
+#: public/credits.html
+msgid "police de caractères latins"
+msgstr ""
+
+#: public/credits.html
+msgid "liste de 2048 mots anglais (BIP-39, domaine public), utilisée pour le support « Mots »"
+msgstr ""
+
+#: public/credits.html
+msgid "icône des réglages"
+msgstr ""
+
+#: public/credits.html
+msgid "Services tiers"
+msgstr ""
+
+#: public/credits.html
+msgid "Aucun. Kryptik ne contacte aucun serveur : tout se passe dans ce navigateur, sans cookie ni traceur. Site statique, installable et utilisable hors ligne."
+msgstr ""
+
 #: public/js/app.js
 msgid "Dépose une image ici, ou touche pour en choisir une"
 msgstr ""
 
 #: public/js/app.js
 msgid "Dépose l’image reçue ici, ou touche pour la choisir"
+msgstr ""
+
+#: public/js/app.js
+msgid "Importer le message depuis un fichier texte"
+msgstr ""
+
+#: public/js/app.js
+msgid "Importer le texte reçu depuis un fichier"
 msgstr ""
 
 #: public/js/app.js
@@ -440,7 +582,15 @@ msgid "Des caractères invisibles glissés dans un texte que tu écris, qui para
 msgstr ""
 
 #: public/js/app.js
+msgid "{n} octets"
+msgstr ""
+
+#: public/js/app.js
 msgid "Image illisible."
+msgstr ""
+
+#: public/js/app.js
+msgid "Fichier caché illisible : il a probablement été altéré."
 msgstr ""
 
 #: public/js/app.js
@@ -448,7 +598,43 @@ msgid "La bibliothèque PGP n’a pas pu se charger."
 msgstr ""
 
 #: public/js/app.js
+msgid "Clé publique du destinataire illisible."
+msgstr ""
+
+#: public/js/app.js
 msgid "Clé PGP illisible ou phrase secrète incorrecte."
+msgstr ""
+
+#: public/js/app.js
+msgid "Échec du chiffrement PGP pour le destinataire."
+msgstr ""
+
+#: public/js/app.js
+msgid "Ce message est chiffré pour un destinataire PGP : colle ta clé privée (section « Déchiffrer avec ma clé privée PGP »)."
+msgstr ""
+
+#: public/js/app.js
+msgid "Clé privée PGP illisible ou phrase secrète incorrecte."
+msgstr ""
+
+#: public/js/app.js
+msgid "Message PGP illisible : il a probablement été altéré."
+msgstr ""
+
+#: public/js/app.js
+msgid "Déchiffrement impossible : clé privée incorrecte, ou message corrompu."
+msgstr ""
+
+#: public/js/app.js
+msgid "Signature valide (clé {id})."
+msgstr ""
+
+#: public/js/app.js
+msgid "Signature invalide, ou clé qui ne correspond pas ({id})."
+msgstr ""
+
+#: public/js/app.js
+msgid "Message signé, mais aucune clé publique d’expéditeur fournie pour vérifier."
 msgstr ""
 
 #: public/js/app.js
@@ -564,14 +750,6 @@ msgid "Clé publique illisible : signature non vérifiée."
 msgstr ""
 
 #: public/js/app.js
-msgid "Signature valide (clé {id})."
-msgstr ""
-
-#: public/js/app.js
-msgid "Signature invalide, ou clé qui ne correspond pas ({id})."
-msgstr ""
-
-#: public/js/app.js
 msgid "Aucun message trouvé. L’image a peut-être été compressée ou modifiée depuis."
 msgstr ""
 
@@ -580,9 +758,53 @@ msgid "Données corrompues : l’image a probablement été recompressée."
 msgstr ""
 
 #: public/js/app.js
+msgid "Ce message répartit ses pixels selon une clé : indique la clé de répartition utilisée pour le cacher."
+msgstr ""
+
+#: public/js/app.js
 msgid "Aucun message trouvé dans ce texte."
 msgstr ""
 
 #: public/js/app.js
 msgid "Données corrompues : le texte a probablement été modifié."
+msgstr ""
+
+#: public/js/app.js
+msgid "Fichier récupéré : {name} ({size})."
+msgstr ""
+
+#: public/js/layout.js
+msgid "Outil"
+msgstr ""
+
+#: public/js/layout.js
+msgid "stéganographie · 100 % local"
+msgstr ""
+
+#: public/js/layout.js
+msgid "Menu"
+msgstr ""
+
+#: public/js/layout.js
+msgid "Navigation principale"
+msgstr ""
+
+#: public/js/layout.js
+msgid "Réglages"
+msgstr ""
+
+#: public/js/layout.js
+msgid "Tout effacer en quittant la page"
+msgstr ""
+
+#: public/js/layout.js
+msgid "Recommandé : vide le message, les mots de passe, les clés, l’image et les textes en fermant l’onglet ou en changeant de page."
+msgstr ""
+
+#: public/js/layout.js
+msgid "Langue"
+msgstr ""
+
+#: public/js/layout.js
+msgid "Licence"
 msgstr ""

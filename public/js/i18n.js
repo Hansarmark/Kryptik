@@ -1,9 +1,8 @@
-/* Samiz (d'après Kryptik) — © 2026 Hansarmark — Apache-2.0
-   Traductions : français langue source ; les autres langues viennent de
-   locales/<code>.po, converties en public/locales/<code>.json par tools/po2json.py */
+/* Kryptik — © 2026 Hansarmark — Apache-2.0 
+   Traductions */
 (function () {
   "use strict";
-  const KEY = "samiz-lang", ATTRS = ["placeholder", "aria-label", "alt", "title"];
+  const KEY = "kryptik-lang", ATTRS = ["placeholder", "aria-label", "alt", "title"];
   let dict = {}, lang = "fr";
   const subs = [];
   const t = (s, v) => String(dict[s] || s).replace(/\{(\w+)\}/g, (m, k) => (v && k in v) ? v[k] : m);
@@ -11,7 +10,6 @@
   function apply() {
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
-    document.querySelectorAll("[data-i18n-html]").forEach((el) => { if (el._k === undefined) el._k = el.innerHTML; el.innerHTML = t(el._k); });
     ATTRS.forEach((a) => document.querySelectorAll("[data-i18n-" + a + "]").forEach((el) => {
       el.setAttribute(a, t(el.getAttribute("data-i18n-" + a)));
     }));
@@ -33,7 +31,7 @@
     let list = {};
     try { list = await (await fetch("locales/languages.json")).json(); } catch (e) { /* aucune traduction */ }
     const codes = Object.keys(list), box = document.getElementById("lang-box"), sel = document.getElementById("lang");
-    if (!sel) return; // le sélecteur reste affiché même sans traduction : Français seul, au minimum
+    if (!sel) return;
     [["fr", "Français"]].concat(codes.map((c) => [c, list[c]])).forEach((p) => {
       const o = document.createElement("option"); o.value = p[0]; o.textContent = p[1]; sel.appendChild(o);
     });
