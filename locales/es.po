@@ -105,6 +105,14 @@ msgid "Mot de passe (facultatif)"
 msgstr "Contraseña (opcional)"
 
 #: public/index.html
+msgid "Confirme le mot de passe"
+msgstr "Confirma la contraseña"
+
+#: public/index.html
+msgid "Les deux mots de passe ne correspondent pas."
+msgstr "Las dos contraseñas no coinciden."
+
+#: public/index.html
 msgid "Avec un mot de passe, le message est aussi chiffré (AES-256)."
 msgstr "Con una contraseña, el mensaje también queda cifrado (AES-256)."
 
@@ -485,8 +493,8 @@ msgid "Kryptik est un site 100 % statique, servi par GitHub Pages en HTTPS, ce q
 msgstr "Kryptik es un sitio 100 % estático, servido por GitHub Pages por HTTPS, algo que exige el cifrado del navegador (Web Crypto): nada más que configurar."
 
 #: public/docs.html
-msgid "Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale. L’adresse du site suit la forme https://&lt;compte&gt;.github.io/&lt;dépôt&gt;/."
-msgstr "El workflow .github/workflows/pages.yml convierte las traducciones y publica el contenido de public/ en cada push a la rama principal. La dirección del sitio sigue la forma https://<cuenta>.github.io/<repo>/."
+msgid "Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale. L’adresse du site suit la forme https://github.com/Hansarmark/Kryptik."
+msgstr "El workflow .github/workflows/pages.yml convierte las traducciones y publica el contenido de public/ en cada push a la rama principal. La dirección del sitio sigue la forma https://github.com/Hansarmark/Kryptik."
 
 #: public/docs.html
 msgid "Le guide de contribution (CONTRIBUTING.md, à la racine du dépôt) explique comment signaler un bug, proposer une amélioration et vérifier tes changements en local."
