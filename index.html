@@ -88,7 +88,10 @@
 <p class="hint" id="cap" aria-live="polite"></p>
 <label class="field"><span data-i18n="Mot de passe (facultatif)">Mot de passe (facultatif)</span>
 <input type="password" id="pw-h" autocomplete="new-password" spellcheck="false"></label>
-<label class="opt"><input type="checkbox" class="show-pw" data-target="pw-h"> <span data-i18n="Afficher le mot de passe">Afficher le mot de passe</span></label>
+<label class="field" id="pw-h-confirm-wrap" hidden><span data-i18n="Confirme le mot de passe">Confirme le mot de passe</span>
+<input type="password" id="pw-h-confirm" autocomplete="new-password" spellcheck="false"></label>
+<label class="opt"><input type="checkbox" class="show-pw" data-target="pw-h pw-h-confirm"> <span data-i18n="Afficher le mot de passe">Afficher le mot de passe</span></label>
+<p class="hint bad" id="pw-confirm-err" hidden data-i18n="Les deux mots de passe ne correspondent pas.">Les deux mots de passe ne correspondent pas.</p>
 <p class="hint" data-i18n="Avec un mot de passe, le message est aussi chiffré (AES-256).">Avec un mot de passe, le message est aussi chiffré (AES-256).</p>
 
 <details>

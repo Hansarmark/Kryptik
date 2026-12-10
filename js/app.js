@@ -55,7 +55,7 @@ function mode(hide) {
 $("t-hide").onclick = () => mode(true);
 $("t-reveal").onclick = () => mode(false);
 document.querySelectorAll(".show-pw").forEach((c) => {
-  c.onchange = () => { $(c.dataset.target).type = c.checked ? "text" : "password"; };
+  c.onchange = () => { c.dataset.target.split(/\s+/).forEach((id) => { $(id).type = c.checked ? "text" : "password"; }); };
 });
 
 // images
@@ -259,7 +259,7 @@ async function pgpDecryptForRecipient(armored) {
   catch (e) { throw new Error(t("Message PGP illisible : il a probablement été altéré.")); }
   const pub = $("pgp-pub").value.trim();
   let verificationKeys;
-  if (pub) { try { verificationKeys = [await openpgp.readKey({ armoredKey: pub })]; } catch (e) { /* clé illisible - tente quand même le déchiffrement */ } }
+  if (pub) { try { verificationKeys = [await openpgp.readKey({ armoredKey: pub })]; } catch (e) { /* clé illisible */ } }
   let res;
   try { res = await openpgp.decrypt({ message: msgObj, decryptionKeys: pk, verificationKeys }); }
   catch (e) { throw new Error(t("Déchiffrement impossible : clé privée incorrecte, ou message corrompu.")); }
@@ -380,6 +380,7 @@ function updateSupH() {
 }
 document.querySelectorAll("input[name=sup-h]").forEach((r) => r.onchange = updateSupH);
 
+// cacher
 for (let i = 0; i < METER; i++) $("meter").appendChild(document.createElement("i"));
 function setMeter(r) {
   const n = r > 0 ? Math.min(METER, Math.ceil(r * METER)) : 0;
@@ -389,6 +390,10 @@ function setMeter(r) {
 function refreshHide() {
   const s = supH(), cap = $("cap"), go = $("go-h");
   const pwOn = !!$("pw-h").value;
+  $("pw-h-confirm-wrap").hidden = !pwOn;
+  if (!pwOn) $("pw-h-confirm").value = "";
+  const pwMismatch = pwOn && $("pw-h-confirm").value !== $("pw-h").value;
+  $("pw-confirm-err").hidden = !pwMismatch;
   let len, pgpOn = false, encOn = false, pgpExtra = 0;
   if (hideFile) {
     len = hideFile.envelope.length;
@@ -402,26 +407,26 @@ function refreshHide() {
     if (!imgH) { cap.textContent = t("Choisis d’abord une image."); cap.classList.remove("bad"); setMeter(0); go.disabled = true; return; }
     const max = capacity(imgH.op), need = len + (pwOn ? 44 : 0) + pgpExtra, bad = need > max;
     cap.textContent = bad ? t("Trop long : {need} octets pour {max} disponibles.", { need, max }) : t("{n} octets sur {max} disponibles.", { n: len, max });
-    cap.classList.toggle("bad", bad); setMeter(need / max); go.disabled = bad || len === 0;
+    cap.classList.toggle("bad", bad); setMeter(need / max); go.disabled = bad || len === 0 || pwMismatch;
     return;
   }
   setMeter(0); cap.classList.remove("bad");
   if (s === "words") {
     const need = HEAD + len + (pwOn ? 44 : 0) + pgpExtra;
     cap.textContent = t("{n} mots environ.", { n: wordsNeeded(need) });
-    go.disabled = len === 0;
+    go.disabled = len === 0 || pwMismatch;
     return;
   }
   // invisible
   if (!$("cover-h").value.trim()) { cap.textContent = t("Écris d’abord un texte porteur."); go.disabled = true; return; }
-  cap.textContent = ""; go.disabled = len === 0;
+  cap.textContent = ""; go.disabled = len === 0 || pwMismatch;
 }
 wire("drop-h", "file-h", "name-h", (c, fn) => {
   imgH = c; origName = fn || "image";
   origExt = ((/\.([a-z0-9]+)$/i.exec(fn || "") || [])[1] || "").toLowerCase();
   $("del-h").hidden = !c; $("out-h").hidden = true; fmtUi(); refreshHide();
 });
-["msg", "pw-h", "pgp-priv", "pgp-enc-pub", "cover-h"].forEach((id) => $(id).oninput = refreshHide);
+["msg", "pw-h", "pw-h-confirm", "pgp-priv", "pgp-enc-pub", "cover-h"].forEach((id) => $(id).oninput = refreshHide);
 wireTextDrop("drop-msg-file", "file-msg", "name-msg-file", (txt) => { $("msg").value = txt; msgFileLoaded = true; refreshHide(); });
 wireTextDrop("drop-pgp-priv", "file-pgp-priv", "name-pgp-priv", (txt) => { $("pgp-priv").value = txt.trim(); pgpPrivFileLoaded = true; refreshHide(); });
 wireTextDrop("drop-pgp-enc-pub", "file-pgp-enc-pub", "name-pgp-enc-pub", (txt) => { $("pgp-enc-pub").value = txt.trim(); pgpEncPubFileLoaded = true; refreshHide(); });
@@ -775,7 +780,7 @@ $("go-r").onclick = async () => {
 };
 
 // purge données sensibles
-const SENSITIVE = ["msg", "pw-h", "pgp-priv", "pgp-pass", "gen-pub", "pgp-enc-pub", "pgp-pub", "pgp-dec-priv", "pgp-dec-pass", "pw-r", "rk-h", "rk-r", "newname", "cover-h", "txt-in", "txt-out", "file-msg", "file-txt", "file-pgp-priv", "file-pgp-enc-pub", "file-pgp-pub", "file-pgp-dec-priv", "file-to-hide"];
+const SENSITIVE = ["msg", "pw-h", "pw-h-confirm", "pgp-priv", "pgp-pass", "gen-pub", "pgp-enc-pub", "pgp-pub", "pgp-dec-priv", "pgp-dec-pass", "pw-r", "rk-h", "rk-r", "newname", "cover-h", "txt-in", "txt-out", "file-msg", "file-txt", "file-pgp-priv", "file-pgp-enc-pub", "file-pgp-pub", "file-pgp-dec-priv", "file-to-hide"];
 function wipeAll() {
   SENSITIVE.forEach((id) => { const e = $(id); if (e) e.value = ""; });
   if (!$("del-h").hidden) $("del-h").onclick();
@@ -789,6 +794,7 @@ function wipeAll() {
   $("name-pgp-priv").textContent = t(K_FILE_PGP); $("name-pgp-enc-pub").textContent = t(K_FILE_PGP);
   $("name-pgp-pub").textContent = t(K_FILE_PGP); $("name-pgp-dec-priv").textContent = t(K_FILE_PGP);
   setHideFile(null); revealedFile = null; $("file-r-box").hidden = true;
+  $("pw-h-confirm-wrap").hidden = true; $("pw-confirm-err").hidden = true;
 }
 function maybeWipe() {
   if (!window.KRYPTIK_SETTINGS || window.KRYPTIK_SETTINGS.wipeOnLeave()) wipeAll();
@@ -796,7 +802,7 @@ function maybeWipe() {
 addEventListener("pagehide", maybeWipe);
 addEventListener("beforeunload", maybeWipe);
 addEventListener("pageshow", maybeWipe);
-maybeWipe(); // contre la restauration de session du navigateur, si le réglage est activé au chargement
+maybeWipe();
 
 // textes pilotés par le JS
 function renderTexts() {
