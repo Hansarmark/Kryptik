@@ -1,817 +1,617 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Kryptik\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Language: eo\n"
 "X-Native-Name: Esperanto\n"
-"Last-Translator: Unacceptable Lobster\n"
-"Language-Team: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: public/index.html
 msgid "Kryptik — cache un message dans une image"
-msgstr "Kryptik — kaŝu mesaĝon en bildo"
+msgstr "Kryptik — kaŝas mesaĝon en bildo"
 
-#: public/index.html
 msgid "Aller au contenu"
-msgstr "Salti al la enhavo"
+msgstr "Iri al la enhavo"
 
-#: public/index.html
 msgid "Clique pour brouiller"
-msgstr "Klaku por konfuzi"
+msgstr "Klaku por malklarigi"
 
-#: public/index.html
 msgid "Mode"
 msgstr "Reĝimo"
 
-#: public/index.html
 msgid "Cacher"
 msgstr "Kaŝi"
 
-#: public/index.html
 msgid "Révéler"
 msgstr "Malkaŝi"
 
-#: public/index.html
 msgid "Support"
 msgstr "Portilo"
 
-#: public/index.html
 msgid "Image"
 msgstr "Bildo"
 
-#: public/index.html
 msgid "Mots"
 msgstr "Vortoj"
 
-#: public/index.html
 msgid "Caractères invisibles"
 msgstr "Nevideblaj signoj"
 
-#: public/index.html
 msgid "Répartir les pixels selon une clé"
-msgstr "Disigi la rastrumerojn laŭ ŝlosilo"
+msgstr "Dismeti la bilderojn laŭ ŝlosilo"
 
-#: public/index.html
 msgid "Clé de répartition"
-msgstr "Disiga ŝlosilo"
+msgstr "Dismeta ŝlosilo"
 
-#: public/index.html
 msgid "Afficher le mot de passe"
 msgstr "Montri la pasvorton"
 
-#: public/index.html
 msgid "Avec cette clé, les octets du message sont éparpillés dans l’image au lieu de se suivre : une analyse statistique des pixels modifiés a plus de mal à les repérer. Redonne exactement la même clé pour révéler le message. Ce n’est pas un mot de passe qui protège le contenu : utilise aussi un mot de passe pour ça."
-msgstr "Per tiu ĉi ŝlosilo la bajtoj de la mesaĝo estas disĵetitaj tra la bildo anstataŭ sekvi unu la alian: statistika analizo de la modifitaj rastrumeroj pli malfacile rimarkas ilin. Entajpu precize la saman ŝlosilon por malkaŝi la mesaĝon. Tio ne estas pasvorto, kiu protektas la enhavon — uzu ankaŭ pasvorton por tio."
+msgstr "Per ĉi tiu ŝlosilo, la bajtoj de la mesaĝo estas disĵetitaj en la bildo anstataŭ sekvi unu la alian: statistika analizo de la ŝanĝitaj bilderoj malfacilius trovi ilin. Redonu precize la saman ŝlosilon por malkaŝi la mesaĝon. Tio ne estas pasvorto, kiu protektas la enhavon: por tio uzu ankaŭ pasvorton."
 
-#: public/index.html
 msgid "Cacher un fichier (au lieu d’un message texte)"
 msgstr "Kaŝi dosieron (anstataŭ tekstan mesaĝon)"
 
-#: public/index.html
 msgid "Dépose un fichier ici, ou touche pour en choisir un"
-msgstr "Demetu dosieron ĉi tien, aŭ tuŝetu por elekti unu"
+msgstr "Demetu dosieron ĉi tie, aŭ tuŝu por elekti unu"
 
-#: public/index.html
 msgid "Remplace le message texte ci-dessous : le fichier est caché tel quel, avec son nom et son type. Le mot de passe et la répartition des pixels restent utilisables ; la signature et le chiffrement PGP, pas dans cette version."
-msgstr "Anstataŭigas la tekstan mesaĝon sube: la dosiero estas kaŝita tia, kia ĝi estas, kun sia nomo kaj tipo. La pasvorto kaj la disigo de la rastrumeroj restas uzeblaj; subskribado kaj PGP-ĉifrado ne estas en ĉi tiu versio."
+msgstr "Anstataŭigas la tekstan mesaĝon malsupre: la dosiero estas kaŝita tia, kia ĝi estas, kun sia nomo kaj tipo. La pasvorto kaj la dismeto de la bilderoj restas uzeblaj; la subskribo kaj la PGP-ĉifrado, ne en ĉi tiu versio."
 
-#: public/index.html
 msgid "Retirer le fichier"
 msgstr "Forigi la dosieron"
 
-#: public/index.html
 msgid "Texte porteur"
 msgstr "Porta teksto"
 
-#: public/index.html
 msgid "Un texte anodin, dans lequel se glissera le message"
-msgstr "Senkulpa teksto, en kiu ŝoviĝos la mesaĝo"
+msgstr "Senkulpa teksto, en kiun la mesaĝo enŝoviĝos"
 
-#: public/index.html
 msgid "Ce texte reste visible tel quel ; le message se cache dedans, invisible à l’œil."
-msgstr "Tiu teksto restas videbla tia, kia ĝi estas; la mesaĝo kaŝiĝas en ĝi, nevideble por la okulo."
+msgstr "Ĉi tiu teksto restas videbla tia, kia ĝi estas; la mesaĝo kaŝiĝas interne, nevidebla por la okulo."
 
-#: public/index.html
 msgid "Ton message secret"
 msgstr "Via sekreta mesaĝo"
 
-#: public/index.html
 msgid "Écris ici ce que personne ne doit voir"
 msgstr "Skribu ĉi tie tion, kion neniu devas vidi"
 
-#: public/index.html
 msgid "Mot de passe (facultatif)"
-msgstr "Pasvorto (laŭvola)"
+msgstr "Pasvorto (nedeviga)"
 
-#: public/index.html
 msgid "Confirme le mot de passe"
 msgstr "Konfirmu la pasvorton"
 
-#: public/index.html
 msgid "Les deux mots de passe ne correspondent pas."
 msgstr "La du pasvortoj ne kongruas."
 
-#: public/index.html
 msgid "Avec un mot de passe, le message est aussi chiffré (AES-256)."
-msgstr "Kun pasvorto la mesaĝo estas ankaŭ ĉifrita (AES-256)."
+msgstr "Kun pasvorto, la mesaĝo estas ankaŭ ĉifrita (AES-256)."
 
-#: public/index.html
 msgid "Signer avec une clé PGP"
 msgstr "Subskribi per PGP-ŝlosilo"
 
-#: public/index.html
 msgid "Clé privée (format ASCII)"
 msgstr "Privata ŝlosilo (ASCII-formato)"
 
-#: public/index.html
 msgid "Importer une clé PGP depuis un fichier (.asc, .pgp)"
 msgstr "Importi PGP-ŝlosilon el dosiero (.asc, .pgp)"
 
-#: public/index.html
 msgid "Phrase secrète de la clé"
 msgstr "Sekreta frazo de la ŝlosilo"
 
-#: public/index.html
 msgid "Ton destinataire pourra prouver que le message vient de toi avec ta clé publique."
-msgstr "Via ricevonto povos pruvi, ke la mesaĝo venas de vi per via publika ŝlosilo."
+msgstr "Via ricevanto povos pruvi, ke la mesaĝo venas de vi, per via publika ŝlosilo."
 
-#: public/index.html
 msgid "La signature prouve seulement que le message vient de toi : elle ne le cache pas. Pour qu'il reste secret, ajoute aussi un mot de passe ci-dessus — sans lui, le texte reste en clair dans le support, lisible par qui l’examine."
-msgstr "La subskribo pruvas nur, ke la mesaĝo venas de vi: ĝi ne kaŝas ĝin. Por ke ĝi restu sekreta, aldonu ankaŭ pasvorton supre — sen ĝi la teksto restas en klara teksto en la portilo, legebla por iu ajn, kiu ekzamenas ĝin."
+msgstr "La subskribo nur pruvas, ke la mesaĝo venas de vi: ĝi ne kaŝas ĝin. Por ke ĝi restu sekreta, aldonu ankaŭ pasvorton supre — sen ĝi, la teksto restas klartekste en la portilo, legebla de iu ajn, kiu ekzamenas ĝin."
 
-#: public/index.html
 msgid "Attention : une clé est renseignée mais pas de mot de passe. Ce message signé restera lisible en clair dans le support."
-msgstr "Averto: ŝlosilo estas enigita, sed ne pasvorto. Tiu subskribita mesaĝo restos legebla en klara teksto en la portilo."
+msgstr "Atentu: ŝlosilo estas indikita sed neniu pasvorto. Ĉi tiu subskribita mesaĝo restos legebla klartekste en la portilo."
 
-#: public/index.html
 msgid "Générer une paire de clés"
-msgstr "Generi ŝlosilparon"
+msgstr "Generi ŝlosilan paron"
 
-#: public/index.html
 msgid "Clé publique à transmettre"
-msgstr "Publika ŝlosilo por transdoni"
+msgstr "Publika ŝlosilo transdonenda"
 
-#: public/index.html
 msgid "La clé privée est générée sans phrase secrète, pour pouvoir l’essayer tout de suite : quiconque la récupère peut signer à ta place. Ajoute une phrase secrète dans le champ ci-dessus avant de la garder, ou conserve-la dans un endroit sûr (gestionnaire de mots de passe, coffre chiffré)."
-msgstr "La privata ŝlosilo estas generita sen sekreta frazo, por ke vi povu tuj testi ĝin: iu ajn, kiu akiras ĝin, povas subskribi anstataŭ vi. Aldonu sekretan frazon en la kampon supre antaŭ ol konservi ĝin, aŭ tenu ĝin en sekura loko (pasvortadministrilo, ĉifrita trezoro)."
+msgstr "La privata ŝlosilo estas generita sen sekreta frazo, por ke oni povu tuj provi ĝin: iu ajn, kiu ricevas ĝin, povas subskribi anstataŭ vi. Aldonu sekretan frazon en la supra kampo antaŭ ol konservi ĝin, aŭ konservu ĝin en sekura loko (pasvorta administrilo, ĉifrita trezorejo)."
 
-#: public/index.html
 msgid "Chiffrer aussi pour un destinataire (PGP)"
-msgstr "Ankaŭ ĉifri por ricevonto (PGP)"
+msgstr "Ĉifri ankaŭ por ricevanto (PGP)"
 
-#: public/index.html
 msgid "Clé publique du destinataire (format ASCII)"
-msgstr "Publika ŝlosilo de la ricevonto (ASCII-formato)"
+msgstr "Publika ŝlosilo de la ricevanto (ASCII-formato)"
 
-#: public/index.html
 msgid "Seul le détenteur de la clé privée correspondante pourra lire le message, même sans mot de passe. Indépendant de la signature ci-dessus : tu peux chiffrer, signer, ou les deux."
-msgstr "Nur la posedanto de la responda privata ŝlosilo povos legi la mesaĝon, eĉ sen pasvorto. Sendependa de la subskribo supre: vi povas ĉifri, subskribi, aŭ ambaŭ."
+msgstr "Nur la posedanto de la responda privata ŝlosilo povos legi la mesaĝon, eĉ sen pasvorto. Sendepende de la supra subskribo: vi povas ĉifri, subskribi, aŭ ambaŭ."
 
-#: public/index.html
 msgid "Cacher le message"
 msgstr "Kaŝi la mesaĝon"
 
-#: public/index.html
 msgid "Supprimer l’image"
 msgstr "Forigi la bildon"
 
-#: public/index.html
 msgid "Image contenant le message caché"
 msgstr "Bildo enhavanta la kaŝitan mesaĝon"
 
-#: public/index.html
 msgid "Carte des pixels modifiés, en rouge"
-msgstr "Mapo de la modifitaj rastrumeroj, ruĝe"
+msgstr "Mapo de la ŝanĝitaj bilderoj, ruĝe"
 
-#: public/index.html
 msgid "Format du fichier"
 msgstr "Dosierformato"
 
-#: public/index.html
 msgid "PNG (recommandé, sans perte)"
-msgstr "PNG (rekomendita, senperda)"
+msgstr "PNG (rekomendata, senperda)"
 
-#: public/index.html
 msgid "Nom du fichier"
 msgstr "Dosiernomo"
 
-#: public/index.html
 msgid "Garder le nom d’origine"
-msgstr "Konservi la originalan nomon"
+msgstr "Konservi la originan nomon"
 
-#: public/index.html
 msgid "Choisir un nouveau nom"
 msgstr "Elekti novan nomon"
 
-#: public/index.html
 msgid "nouveau-nom"
 msgstr "nova-nomo"
 
-#: public/index.html
 msgid "Nouveau nom du fichier"
-msgstr "Nova dosiernomo"
+msgstr "Nova nomo de la dosiero"
 
-#: public/index.html
 msgid "L’extension suit le format choisi ci-dessus."
-msgstr "La sufikso sekvas la formaton elektitan supre."
+msgstr "La sufikso sekvas la supre elektitan formaton."
 
-#: public/index.html
 msgid "Texte obtenu"
 msgstr "Rezulta teksto"
 
-#: public/index.html
 msgid "Enregistrer le fichier"
 msgstr "Konservi la dosieron"
 
-#: public/index.html
 msgid "Copier le texte"
 msgstr "Kopii la tekston"
 
-#: public/index.html
 msgid "Partager"
 msgstr "Kunhavigi"
 
-#: public/index.html
 msgid "Nécessaire seulement si l’expéditeur a utilisé une répartition par clé pour cacher ce message (même section, côté « Cacher »)."
-msgstr "Necesa nur se la sendinto uzis disigon per ŝlosilo por kaŝi tiun ĉi mesaĝon (sama sekcio, ĉe la flanko «Kaŝi»)."
+msgstr "Necesa nur se la sendinto uzis ŝlosilan dismeton por kaŝi ĉi tiun mesaĝon (sama sekcio, flanko « Kaŝi »)."
 
-#: public/index.html
 msgid "Texte reçu"
 msgstr "Ricevita teksto"
 
-#: public/index.html
 msgid "Colle ici le texte reçu"
-msgstr "Algluu ĉi tien la ricevitan tekston"
+msgstr "Algluu ĉi tie la ricevitan tekston"
 
-#: public/index.html
 msgid "Mot de passe (si le message est chiffré)"
 msgstr "Pasvorto (se la mesaĝo estas ĉifrita)"
 
-#: public/index.html
 msgid "Vérifier une signature PGP"
 msgstr "Kontroli PGP-subskribon"
 
-#: public/index.html
 msgid "Clé publique de l’expéditeur"
 msgstr "Publika ŝlosilo de la sendinto"
 
-#: public/index.html
 msgid "Déchiffrer avec ma clé privée PGP"
 msgstr "Malĉifri per mia privata PGP-ŝlosilo"
 
-#: public/index.html
 msgid "Ma clé privée (format ASCII)"
 msgstr "Mia privata ŝlosilo (ASCII-formato)"
 
-#: public/index.html
 msgid "Nécessaire seulement si l’expéditeur a chiffré le message avec ta clé publique, en plus (ou à la place) du mot de passe."
-msgstr "Necesa nur se la sendinto ĉifris la mesaĝon per via publika ŝlosilo, aldone al (aŭ anstataŭ) la pasvorto."
+msgstr "Necesa nur se la sendinto ĉifris la mesaĝon per via publika ŝlosilo, krome (aŭ anstataŭe) de la pasvorto."
 
-#: public/index.html
 msgid "Révéler le message"
 msgstr "Malkaŝi la mesaĝon"
 
-#: public/index.html
+msgid "Copier le message"
+msgstr "Kopii la mesaĝon"
+
 msgid "Tout se passe dans ton navigateur : l’image et le texte ne partent nulle part. Kryptik range chaque bit du message dans le dernier bit des canaux rouge, vert et bleu des pixels, puis enregistre le résultat sans perte."
-msgstr "Ĉio okazas en via retumilo: la bildo kaj la teksto iras nenien. Kryptik metas ĉiun biton de la mesaĝo en la lastan biton de la ruĝa, verda kaj blua kanaloj de la rastrumeroj, kaj poste konservas la rezulton senperde."
+msgstr "Ĉio okazas en via retumilo: la bildo kaj la teksto iras nenien. Kryptik metas ĉiun biton de la mesaĝo en la lastan biton de la ruĝa, verda kaj blua kanaloj de la bilderoj, kaj poste konservas la rezulton senperde."
 
-#: public/docs.html
 msgid "Documentation — Kryptik"
-msgstr "Dokumentaro — Kryptik"
+msgstr "Dokumentado — Kryptik"
 
-#: public/docs.html
 msgid "Documentation"
-msgstr "Dokumentaro"
+msgstr "Dokumentado"
 
-#: public/docs.html
 msgid "Navigation rapide"
 msgstr "Rapida navigado"
 
-#: public/docs.html
 msgid "Sur cette page"
 msgstr "Sur ĉi tiu paĝo"
 
-#: public/docs.html
 msgid "Prise en main"
-msgstr "Ekuzi"
+msgstr "Ekuzo"
 
-#: public/docs.html
 msgid "Supports"
 msgstr "Portiloj"
 
-#: public/docs.html
 msgid "Longueur du message"
 msgstr "Longo de la mesaĝo"
 
-#: public/docs.html
 msgid "Mot de passe"
 msgstr "Pasvorto"
 
-#: public/docs.html
 msgid "PGP : signer et chiffrer"
 msgstr "PGP: subskribi kaj ĉifri"
 
-#: public/docs.html
 msgid "Formats de fichier"
 msgstr "Dosierformatoj"
 
-#: public/docs.html
 msgid "Cacher un fichier"
 msgstr "Kaŝi dosieron"
 
-#: public/docs.html
 msgid "Ce qui détruit le message"
 msgstr "Kio detruas la mesaĝon"
 
-#: public/docs.html
 msgid "Limites de sécurité"
 msgstr "Sekurecaj limoj"
 
-#: public/docs.html
 msgid "Format technique"
 msgstr "Teknika formato"
 
-#: public/docs.html
 msgid "Confidentialité"
-msgstr "Privateco"
+msgstr "Konfidenco"
 
-#: public/docs.html
 msgid "Hébergement"
 msgstr "Gastigado"
 
-#: public/docs.html
 msgid "Contribuer et traduire"
 msgstr "Kontribui kaj traduki"
 
-#: public/docs.html
 msgid "Onglet « Cacher » : choisis une image, écris ton message, ajoute si tu veux un mot de passe ou une signature PGP."
-msgstr "Langeto «Kaŝi»: elektu bildon, skribu vian mesaĝon, aldonu laŭvole pasvorton aŭ PGP-subskribon."
+msgstr "Langeto « Kaŝi »: elektu bildon, skribu vian mesaĝon, kaj se vi volas, aldonu pasvorton aŭ PGP-subskribon."
 
-#: public/docs.html
 msgid "Clique sur « Cacher le message », puis enregistre l’image obtenue."
-msgstr "Klaku al «Kaŝi la mesaĝon», poste konservu la akiritan bildon."
+msgstr "Klaku sur « Kaŝi la mesaĝon », poste konservu la ricevitan bildon."
 
-#: public/docs.html
 msgid "Envoie le fichier tel quel, comme document ou pièce jointe, jamais comme photo."
-msgstr "Sendu la dosieron tia, kia ĝi estas, kiel dokumenton aŭ kunsendaĵon, neniam kiel foton."
+msgstr "Sendu la dosieron tia, kia ĝi estas, kiel dokumenton aŭ aldonaĵon, neniam kiel foton."
 
-#: public/docs.html
 msgid "Ton destinataire ouvre Kryptik, onglet « Révéler », et charge l’image."
-msgstr "Via ricevonto malfermas Kryptik, langeton «Malkaŝi», kaj ŝargas la bildon."
+msgstr "Via ricevanto malfermas Kryptik, langeton « Malkaŝi », kaj ŝargas la bildon."
 
-#: public/docs.html
 msgid "En plus de l’image, Kryptik peut cacher un message dans un simple texte. Le choix du support est un compromis entre discrétion et simplicité : plus un support résiste à un examen attentif, plus le résultat est long ou fragile à manipuler."
-msgstr "Krom bildo, Kryptik povas kaŝi mesaĝon en simpla teksto. Elekti portilon estas kompromiso inter diskreteco kaj simpleco: ju pli portilo rezistas atentan ekzamenon, des pli longa aŭ delikata por manipuli estas la rezulto."
+msgstr "Krom la bildo, Kryptik povas kaŝi mesaĝon en simpla teksto. La elekto de la portilo estas kompromiso inter diskreteco kaj simpleco: ju pli portilo rezistas al atenta ekzameno, des pli longa aŭ fragila por manipuli estas la rezulto."
 
-#: public/docs.html
 msgid "Image : le message se cache dans les pixels, invisible à l’œil et à la lecture automatique du fichier."
-msgstr "Bildo: la mesaĝo kaŝiĝas en la rastrumeroj, nevideble por la okulo kaj por aŭtomata legado de la dosiero."
+msgstr "Bildo: la mesaĝo kaŝiĝas en la bilderoj, nevidebla por la okulo kaj por la aŭtomata legado de la dosiero."
 
-#: public/docs.html
 msgid "Mots : le message devient une suite de mots ordinaires, sans aucun sens à la lecture (toujours plus de 130 mots, même pour un message court). Elle passe un simple coup d’œil et la plupart des filtres automatiques, mais pas une lecture attentive : le texte ne veut rien dire."
-msgstr "Vortoj: la mesaĝo fariĝas sinsekvo de ordinaraj vortoj, tute sensenca dum legado (ĉiam pli ol 130 vortoj, eĉ por mallonga mesaĝo). Ĝi preterpasas simplan rigardon kaj la plimulton da aŭtomataj filtroj, sed ne atentan legadon: la teksto signifas nenion."
+msgstr "Vortoj: la mesaĝo iĝas sinsekvo de ordinaraj vortoj, sensenca ĉe legado (ĉiam pli ol 130 vortoj, eĉ por mallonga mesaĝo). Ĝi trapasas simplan ekrigardon kaj la plimulton de aŭtomataj filtriloj, sed ne atentan legadon: la teksto signifas nenion."
 
-#: public/docs.html
-msgid "Caractères invisibles : le message se glisse, caractère par caractère, dans un texte que tu écris toi-même ; ce texte reste visible et recopiable tel quel. C’est le support le plus faible : il ne résiste pas à quelqu’un qui colle le texte dans un outil montrant les caractères invisibles, ni à une retranscription à la main. À réserver à une note ou un document, pas à un texte qui sera vérifié de près."
-msgstr "Nevideblaj signoj: la mesaĝo ŝoviĝas, signon post signo, en tekston, kiun vi mem verkas; tiu teksto restas videbla kaj legebla tia, kia ĝi estas. Tio estas la plej malforta portilo: ĝi ne rezistas al iu, kiu algluas la tekston en ilon montrantan la nevideblajn signojn, nek al permana retajpado. Rezervu ĝin al noto aŭ dokumento, ne al teksto, kiu estos zorge kontrolata."
+msgid "Caractères invisibles : le message se glisse, caractère par caractère, dans un texte que tu écris toi-même ; ce texte reste visible et lisible tel quel. C’est le support le plus faible : il ne résiste pas à quelqu’un qui colle le texte dans un outil montrant les caractères invisibles, ni à une retranscription à la main. À réserver à une note ou un document, pas à un texte qui sera vérifié de près."
+msgstr "Nevideblaj signoj: la mesaĝo enŝoviĝas, signo post signo, en teksto, kiun vi mem skribas; tiu teksto restas videbla kaj legebla tia, kia ĝi estas. Ĝi estas la plej malforta portilo: ĝi ne rezistas al iu, kiu algluas la tekston en ilon montrantan la nevideblajn signojn, nek al mana retajpado. Rezervu ĝin por noto aŭ dokumento, ne por teksto, kiu estos zorge kontrolata."
 
-#: public/docs.html
 msgid "Le mot de passe et la signature PGP fonctionnent à l’identique sur les trois supports : c’est toujours le même message chiffré et/ou signé qui est caché, seule la manière de le transporter change."
-msgstr "La pasvorto kaj la PGP-subskribo funkcias same ĉe ĉiuj tri portiloj: estas ĉiam la sama ĉifrita kaj/aŭ subskribita mesaĝo kaŝata, nur la maniero porti ĝin ŝanĝiĝas."
+msgstr "La pasvorto kaj la PGP-subskribo funkcias same ĉe la tri portiloj: ĉiam temas pri la sama ĉifrita kaj/aŭ subskribita mesaĝo kaŝata, nur la transporta maniero ŝanĝiĝas."
 
-#: public/docs.html
 msgid "Pour le support « Mots », le message à cacher et le texte reçu à révéler peuvent aussi venir d’un fichier texte (.txt), par glisser-déposer ou en touchant la zone prévue, plutôt que de taper ou coller un long texte à la main."
-msgstr "Por la portilo «Vortoj», la kaŝenda mesaĝo kaj la ricevita malkaŝenda teksto povas ankaŭ veni el tekstdosiero (.txt), per ŝovdemetado aŭ tuŝetante la difinitan areon, anstataŭ tajpi aŭ alglui longan tekston permane."
+msgstr "Por la portilo « Vortoj », la kaŝenda mesaĝo kaj la ricevita teksto malkaŝenda povas ankaŭ veni el teksta dosiero (.txt), per treno-demeto aŭ tuŝante la antaŭviditan zonon, anstataŭ mane tajpi aŭ alglui longan tekston."
 
-#: public/docs.html
 msgid "Quelle longueur de message ?"
-msgstr "Kiom longa povas esti mesaĝo?"
+msgstr "Kiom longa povas esti la mesaĝo?"
 
-#: public/docs.html
 msgid "Chaque pixel opaque porte 3 bits. Une image de 1000 × 1000 pixels entièrement opaque peut donc contenir environ 375 000 octets de texte. La jauge te montre la place restante. Un mot de passe ajoute 44 octets et une signature PGP environ 900."
-msgstr "Ĉiu maldiafana rastrumero portas 3 bitojn. Tute maldiafana bildo de 1000 × 1000 rastrumeroj povas do enhavi proksimume 375 000 bajtojn da teksto. La mezurilo montras al vi la restantan spacon. Pasvorto aldonas 44 bajtojn kaj PGP-subskribo proksimume 900."
+msgstr "Ĉiu maldiafana bildero portas 3 bitojn. Bildo de 1000 × 1000 bilderoj, tute maldiafana, povas do enhavi proksimume 375 000 bajtojn da teksto. La mezurilo montras al vi la restantan spacon. Pasvorto aldonas 44 bajtojn kaj PGP-subskribo proksimume 900."
 
-#: public/docs.html
 msgid "Le support « Mots » n’a pas de limite de longueur : chaque mot porte 11 bits, et la sortie compte toujours au moins 140 mots, même pour un message très court. Le support « Caractères invisibles » n’a pas de limite non plus ; le texte porteur peut être de n’importe quelle longueur, y compris vide."
-msgstr "La portilo «Vortoj» ne havas longolimon: ĉiu vorto portas 11 bitojn, kaj la eligo ĉiam enhavas almenaŭ 140 vortojn, eĉ por tre mallonga mesaĝo. La portilo «Nevideblaj signoj» ankaŭ ne havas limon; la porta teksto povas esti ajnalonga, inkluzive malplena."
+msgstr "La portilo « Vortoj » ne havas longolimon: ĉiu vorto portas 11 bitojn, kaj la eligo ĉiam havas almenaŭ 140 vortojn, eĉ por tre mallonga mesaĝo. La portilo « Nevideblaj signoj » ankaŭ ne havas limon; la porta teksto povas esti de ajna longo, inkluzive de malplena."
 
-#: public/docs.html
 msgid "Il chiffre le message en AES-256-GCM, avec une clé dérivée par PBKDF2-SHA-256 (600 000 itérations). Sans lui, le message est illisible, et s’il est perdu personne ne peut le retrouver. Sans mot de passe, n’importe qui qui charge l’image dans Kryptik lit le message."
-msgstr "Ĝi ĉifras la mesaĝon per AES-256-GCM, kun ŝlosilo derivita per PBKDF2-SHA-256 (600 000 iteracioj). Sen ĝi la mesaĝo estas nelegebla, kaj se ĝi perdiĝas neniu povas retrovi ĝin. Sen pasvorto, iu ajn, kiu ŝargas la bildon en Kryptik, legas la mesaĝon."
+msgstr "Ĝi ĉifras la mesaĝon per AES-256-GCM, kun ŝlosilo derivita per PBKDF2-SHA-256 (600 000 ripetoj). Sen ĝi, la mesaĝo estas nelegebla, kaj se ĝi perdiĝas, neniu povas retrovi ĝin. Sen pasvorto, iu ajn, kiu ŝargas la bildon en Kryptik, legas la mesaĝon."
 
-#: public/docs.html
 msgid "La case « Afficher le mot de passe » permet de vérifier ce que tu as tapé avant de cacher le message."
-msgstr "La markobutono «Montri la pasvorton» ebligas kontroli tion, kion vi tajpis, antaŭ ol kaŝi la mesaĝon."
+msgstr "La markobutono « Montri la pasvorton » ebligas kontroli tion, kion vi tajpis, antaŭ ol kaŝi la mesaĝon."
 
-#: public/docs.html
 msgid "Avec un mot de passe, l’en-tête (le signal « chiffré », la longueur annoncée) est lui aussi authentifié par le chiffrement, via l’AAD d’AES-GCM : le modifier sans la clé fait échouer le déchiffrement, plutôt que de passer inaperçu. Sans mot de passe, cet en-tête n’est pas protégé, comme le reste du message."
-msgstr "Kun pasvorto, la kaplinio (la signalo «ĉifrita», la anoncita longo) estas ankaŭ aŭtentikigita per la ĉifrado, pere de AAD de AES-GCM: modifi ĝin sen la ŝlosilo malsukcesigas la malĉifradon, anstataŭ resti nerimarkita. Sen pasvorto, tiu kaplinio ne estas protektita, kiel la resto de la mesaĝo."
+msgstr "Kun pasvorto, la kaplinio (la signalo « ĉifrita », la anoncita longo) estas ankaŭ aŭtentikigita per la ĉifrado, per la AAD de AES-GCM: ŝanĝi ĝin sen la ŝlosilo malsukcesigas la malĉifradon, anstataŭ resti nerimarkita. Sen pasvorto, tiu kaplinio ne estas protektata, same kiel la resto de la mesaĝo."
 
-#: public/docs.html
 msgid "Elle prouve que le message vient bien de toi. Colle ta clé privée (ou génère une paire) : la clé privée ne quitte jamais ton navigateur. Ton destinataire colle ta clé publique dans l’onglet « Révéler » et Kryptik indique si la signature est valide."
-msgstr "Ĝi pruvas, ke la mesaĝo vere venas de vi. Algluu vian privatan ŝlosilon (aŭ generu paron): la privata ŝlosilo neniam forlasas vian retumilon. Via ricevonto algluas vian publikan ŝlosilon en la langeton «Malkaŝi» kaj Kryptik indikas, ĉu la subskribo estas valida."
+msgstr "Ĝi pruvas, ke la mesaĝo efektive venas de vi. Algluu vian privatan ŝlosilon (aŭ generu paron): la privata ŝlosilo neniam forlasas vian retumilon. Via ricevanto algluas vian publikan ŝlosilon en la langeto « Malkaŝi » kaj Kryptik indikas ĉu la subskribo validas."
 
-#: public/docs.html
 msgid "La signature et le chiffrement sont deux choses différentes : signer ne cache rien. Si tu remplis la clé privée sans mot de passe, le message reste lisible en clair dans le support — seule son origine est garantie. Pour qu’il soit aussi caché, ajoute un mot de passe (section précédente) : c’est lui, et lui seul, qui déclenche le chiffrement AES-256."
-msgstr "Subskribado kaj ĉifrado estas du malsamaj aferoj: subskribi kaŝas nenion. Se vi plenigas la privatan ŝlosilon sen pasvorto, la mesaĝo restas legebla en klara teksto en la portilo — nur ĝia deveno estas garantiita. Por ke ĝi estu ankaŭ kaŝita, aldonu pasvorton (antaŭa sekcio): ĝi, kaj nur ĝi, ekigas la AES-256-ĉifradon."
+msgstr "La subskribo kaj la ĉifrado estas du malsamaj aferoj: subskribi kaŝas nenion. Se vi plenigas la privatan ŝlosilon sen pasvorto, la mesaĝo restas legebla klartekste en la portilo — nur ĝia origino estas garantiita. Por ke ĝi ankaŭ estu kaŝita, aldonu pasvorton (antaŭa sekcio): nur ĝi ekigas la AES-256-ĉifradon."
 
-#: public/docs.html
 msgid "Une paire générée par Kryptik n’a pas de phrase secrète, pour pouvoir l’essayer tout de suite : quiconque récupère cette clé privée peut signer à ta place. Avant de t’en servir pour de vrai, ajoute-lui une phrase secrète ou garde-la dans un endroit sûr (gestionnaire de mots de passe, coffre chiffré)."
-msgstr "Paro generita de Kryptik ne havas sekretan frazon, por ke vi povu tuj testi ĝin: iu ajn, kiu akiras tiun privatan ŝlosilon, povas subskribi anstataŭ vi. Antaŭ ol uzi ĝin realcele, aldonu al ĝi sekretan frazon aŭ konservu ĝin en sekura loko (pasvortadministrilo, ĉifrita trezoro)."
+msgstr "Paro generita de Kryptik ne havas sekretan frazon, por ke oni povu tuj provi ĝin: iu ajn, kiu ricevas tiun privatan ŝlosilon, povas subskribi anstataŭ vi. Antaŭ ol vere uzi ĝin, aldonu al ĝi sekretan frazon aŭ konservu ĝin en sekura loko (pasvorta administrilo, ĉifrita trezorejo)."
 
-#: public/docs.html
 msgid "Pour vraiment cacher le message sans mot de passe partagé, l’onglet « Cacher » propose aussi « Chiffrer aussi pour un destinataire (PGP) » : colle la clé publique de ton destinataire, et lui seul pourra le lire, avec sa clé privée. Ce chiffrement est indépendant de la signature : tu peux chiffrer, signer, ou les deux à la fois. Côté « Révéler », le destinataire colle sa propre clé privée (et sa phrase secrète si elle en a une) dans « Déchiffrer avec ma clé privée PGP »."
-msgstr "Por vere kaŝi la mesaĝon sen komuna pasvorto, la langeto «Kaŝi» proponas ankaŭ «Ankaŭ ĉifri por ricevonto (PGP)»: algluu la publikan ŝlosilon de via ricevonto, kaj nur tiu povos legi ĝin, per sia privata ŝlosilo. Tiu ĉifrado estas sendependa de la subskribo: vi povas ĉifri, subskribi, aŭ ambaŭ samtempe. Ĉe la flanko «Malkaŝi», la ricevonto algluas sian propran privatan ŝlosilon (kaj sian sekretan frazon, se ĝi havas unu) en «Malĉifri per mia privata PGP-ŝlosilo»."
+msgstr "Por vere kaŝi la mesaĝon sen komuna pasvorto, la langeto « Kaŝi » ankaŭ proponas « Ĉifri ankaŭ por ricevanto (PGP) »: algluu la publikan ŝlosilon de via ricevanto, kaj nur li povos legi ĝin, per sia privata ŝlosilo. Tiu ĉifrado estas sendependa de la subskribo: vi povas ĉifri, subskribi, aŭ ambaŭ samtempe. Ĉe « Malkaŝi », la ricevanto algluas sian propran privatan ŝlosilon (kaj sian sekretan frazon, se ĝi havas unu) en « Malĉifri per mia privata PGP-ŝlosilo »."
 
-#: public/docs.html
 msgid "PNG : le choix par défaut, sans perte."
 msgstr "PNG: la defaŭlta elekto, senperda."
 
-#: public/docs.html
 msgid "BMP, WebP, TIFF : encodés pour de vrai dans ce format, puis relus pour vérifier que le message survit. Le TIFF de Kryptik n’est pas compressé ; certains navigateurs ne l’affichent pas, mais Kryptik sait le relire, et les éditeurs d’images le font tous."
-msgstr "BMP, WebP, TIFF: reale koditaj en tiun formaton, poste relegeblaj por kontroli, ke la mesaĝo postvivas. La TIFF de Kryptik ne estas kunpremita; kelkaj retumiloj ne montras ĝin, sed Kryptik povas relegi ĝin, kaj ĉiuj bildredaktiloj faras tion."
+msgstr "BMP, WebP, TIFF: vere kodigitaj en tiu formato, poste relegitaj por kontroli, ke la mesaĝo postvivas. La TIFF de Kryptik ne estas densigita; iuj retumiloj ne montras ĝin, sed Kryptik scias relegi ĝin, kaj ĉiuj bildredaktiloj faras tion."
 
-#: public/docs.html
 msgid "JPEG, GIF, AVIF : ils effaceraient le message. Kryptik enregistre un PNG portant l’extension d’origine, que certaines applis peuvent recompresser."
-msgstr "JPEG, GIF, AVIF: ili forviŝus la mesaĝon. Kryptik konservas PNG-dosieron portantan la originalan sufikson, kiun kelkaj aplikaĵoj povas rekunpremi."
+msgstr "JPEG, GIF, AVIF: ili forviŝus la mesaĝon. Kryptik konservas PNG-on portantan la originan sufikson, kiun iuj aplikaĵoj povas redensigi."
 
-#: public/docs.html
 msgid "L’onglet « Cacher », support « Image », propose aussi « Cacher un fichier » : à la place du message texte, dépose n’importe quel fichier (photo, document, archive…). Il est caché tel quel, avec son nom et son type, et ton destinataire le récupère et l’enregistre depuis l’onglet « Révéler ». Le mot de passe et la clé de répartition fonctionnent à l’identique qu’avec un message texte."
-msgstr "La langeto «Kaŝi», portilo «Bildo», proponas ankaŭ «Kaŝi dosieron»: anstataŭ la teksta mesaĝo, demetu ajnan dosieron (foton, dokumenton, arĥivon…). Ĝi estas kaŝita tia, kia ĝi estas, kun sia nomo kaj tipo, kaj via ricevonto rekuperas kaj konservas ĝin el la langeto «Malkaŝi». La pasvorto kaj la disiga ŝlosilo funkcias same kiel ĉe teksta mesaĝo."
+msgstr "La langeto « Kaŝi », portilo « Bildo », ankaŭ proponas « Kaŝi dosieron »: anstataŭ la tekstan mesaĝon, demetu ajnan dosieron (foton, dokumenton, arkivon…). Ĝi estas kaŝita tia, kia ĝi estas, kun sia nomo kaj tipo, kaj via ricevanto reprenas kaj konservas ĝin de la langeto « Malkaŝi ». La pasvorto kaj la dismeta ŝlosilo funkcias same kiel kun teksta mesaĝo."
 
-#: public/docs.html
 msgid "Cette fonction est réservée au support « Image » et ne se combine pas, dans cette version, avec la signature ou le chiffrement PGP : choisir un fichier masque les réglages PGP de l’onglet « Cacher »."
-msgstr "Tiu funkcio estas rezervita al la portilo «Bildo» kaj ne kombinas sin, en ĉi tiu versio, kun PGP-subskribado aŭ -ĉifrado: elekti dosieron kaŝas la PGP-agordojn de la langeto «Kaŝi»."
+msgstr "Ĉi tiu funkcio estas rezervita por la portilo « Bildo » kaj ne kombiniĝas, en ĉi tiu versio, kun la PGP-subskribo aŭ ĉifrado: elekti dosieron kaŝas la PGP-agordojn de la langeto « Kaŝi »."
 
-#: public/docs.html
 msgid "Capture d’écran, redimensionnement, rotation, filtre, recompression par une messagerie ou un réseau social. Une image transparente garde son fond : Kryptik n’ajoute jamais de fond blanc (sauf si tu enregistres en BMP, qui n’a pas de transparence). Le message n’est écrit que dans les pixels opaques : les zones transparentes ou nettement semi-transparentes ne portent rien et restent intactes. Mais si une autre appli aplatit l’image, le message peut disparaître avec eux."
-msgstr "Ekrankopio, algrandigo/malgrandigo, rotacio, filtrilo, rekunpremado fare de mesaĝilo aŭ socia reto. Travidebla bildo konservas sian fonon: Kryptik neniam aldonas blankan fonon (krom se vi konservas kiel BMP, kiu ne havas travideblecon). La mesaĝo estas skribita nur en la maldiafanajn rastrumerojn: la travideblaj aŭ klare duontravideblaj areoj portas nenion kaj restas netuŝitaj. Sed se alia aplikaĵo platigas la bildon, la mesaĝo povas malaperi kune kun ili."
+msgstr "Ekrankopio, regrandigo, turnado, filtrilo, redensigo de mesaĝilo aŭ socia reto. Travidebla bildo konservas sian fonon: Kryptik neniam aldonas blankan fonon (krom se vi konservas en BMP, kiu ne havas travideblecon). La mesaĝo estas skribita nur en la maldiafanaj bilderoj: la travideblaj aŭ klare duontravideblaj zonoj portas nenion kaj restas sendifektaj. Sed se alia aplikaĵo platigas la bildon, la mesaĝo povas malaperi kun ili."
 
-#: public/docs.html
 msgid "Pour « Mots », changer un seul mot ou l’ordre des mots détruit le message. Pour « Caractères invisibles », la plupart des messageries et traitements de texte conservent les caractères invisibles lors d’un copier-coller, mais certains formulaires web, ou le fait de retaper le texte à la main, les suppriment."
-msgstr "Ĉe «Vortoj», ŝanĝi unu solan vorton aŭ la vortordon detruas la mesaĝon. Ĉe «Nevideblaj signoj», la plimulto da mesaĝiloj kaj tekstprilorsistemoj konservas la nevideblajn signojn dum kopiado-algluado, sed iuj retformularoj, aŭ retajpado de la teksto permane, forigas ilin."
+msgstr "Por « Vortoj », ŝanĝi nur unu vorton aŭ la ordon de la vortoj detruas la mesaĝon. Por « Nevideblaj signoj », la plimulto de mesaĝiloj kaj tekstoprilaboriloj konservas la nevideblajn signojn ĉe kopi-algluo, sed iuj TTT-formularoj, aŭ la retajpado de la teksto mane, forigas ilin."
 
-#: public/docs.html
 msgid "Kryptik cache le message à l’œil, pas forcément face à une analyse statistique des pixels. Pour un secret important, mets toujours un mot de passe."
-msgstr "Kryptik kaŝas la mesaĝon por la okulo, ne nepre kontraŭ statistika analizo de la rastrumeroj. Por grava sekreto, ĉiam metu pasvorton."
+msgstr "Kryptik kaŝas la mesaĝon por la okulo, ne nepre kontraŭ statistika analizo de la bilderoj. Por grava sekreto, ĉiam metu pasvorton."
 
-#: public/docs.html
 msgid "Par défaut, les octets du message suivent les pixels opaques dans l’ordre : une analyse qui compare les statistiques du début et de la fin de l’image peut repérer que seule une partie a été modifiée. Le support « Image » propose une « Clé de répartition » (facultative) : avec elle, ces octets sont éparpillés pseudo-aléatoirement dans toute l’image plutôt que regroupés au début, ce qui rend ce genre d’analyse plus difficile. L’en-tête (9 premiers octets) reste toujours au même endroit : sa présence ou son absence ne dépend pas de la clé de répartition."
-msgstr "Defaŭlte, la bajtoj de la mesaĝo sekvas la maldiafanajn rastrumerojn laŭvice: analizo, kiu komparas la statistikojn de la komenco kaj de la fino de la bildo, povas rimarki, ke nur parto estis modifita. La portilo «Bildo» proponas «Disigan ŝlosilon» (laŭvolan): per ĝi, tiuj bajtoj estas pseŭdo-hazarde disĵetitaj tra la tuta bildo anstataŭ grupigitaj ĉe la komenco, kio malfaciligas tian analizon. La kaplinio (la unuaj 9 bajtoj) ĉiam restas en la sama loko: ĝia ĉeesto aŭ foresto ne dependas de la disiga ŝlosilo."
+msgstr "Defaŭlte, la bajtoj de la mesaĝo sekvas la maldiafanajn bilderojn en ordo: analizo, kiu komparas la statistikojn de la komenco kaj de la fino de la bildo, povas rimarki, ke nur parto estis ŝanĝita. La portilo « Bildo » proponas « Dismetan ŝlosilon » (nedevigan): per ĝi, tiuj bajtoj estas pseŭdo-hazarde disĵetitaj tra la tuta bildo anstataŭ kolektitaj ĉe la komenco, kio malfaciligas tian analizon. La kaplinio (unuaj 9 bajtoj) ĉiam restas en la sama loko: ĝia ĉeesto aŭ foresto ne dependas de la dismeta ŝlosilo."
 
-#: public/docs.html
 msgid "Le support « Mots » cache le message à la lecture, pas à une analyse qui reconnaîtrait un encodage dans la longueur ou la source du texte. Le support « Caractères invisibles » est le plus faible des trois : il se voit immédiatement si quelqu’un inspecte le texte caractère par caractère, par exemple en le collant dans un éditeur qui les affiche. Dans les deux cas, mets toujours un mot de passe pour un secret important : le support ne fait que cacher le message, le mot de passe le protège."
-msgstr "La portilo «Vortoj» kaŝas la mesaĝon dum legado, ne kontraŭ analizo, kiu rekonus kodigon en la longo aŭ fonto de la teksto. La portilo «Nevideblaj signoj» estas la plej malforta el la tri: ĝi tuj videblas, se iu inspektas la tekston signon post signo, ekzemple algluante ĝin en redaktilon, kiu montras ilin. En ambaŭ kazoj, ĉiam metu pasvorton por grava sekreto: la portilo nur kaŝas la mesaĝon, la pasvorto protektas ĝin."
+msgstr "La portilo « Vortoj » kaŝas la mesaĝon ĉe legado, ne kontraŭ analizo, kiu rekonus kodigon en la longo aŭ la fonto de la teksto. La portilo « Nevideblaj signoj » estas la plej malforta el la tri: ĝi tuj videblas, se iu inspektas la tekston signon post signo, ekzemple algluante ĝin en redaktilon, kiu montras ilin. En ambaŭ kazoj, ĉiam metu pasvorton por grava sekreto: la portilo nur kaŝas la mesaĝon, la pasvorto protektas ĝin."
 
-#: public/docs.html
 msgid "En-tête de 9 octets : KRY1, un octet de drapeaux (1 = chiffré AES-256, 2 = signé PGP, 4 = chiffré PGP pour un destinataire, 8 = pixels répartis par clé, 16 = contenu un fichier plutôt qu’un texte), la longueur sur 4 octets, puis les données. Les bits sont écrits dans le bit de poids faible des canaux rouge, vert et bleu des pixels opaques (alpha ≥ 250 sur 255, une petite marge qui couvre les arrondis de gestion des couleurs du navigateur sur certaines images) ; le canal alpha n’est jamais modifié."
-msgstr "9-bajta kaplinio: KRY1, unu flago-bajto (1 = ĉifrita per AES-256, 2 = subskribita per PGP, 4 = ĉifrita per PGP por ricevonto, 8 = rastrumeroj disigitaj per ŝlosilo, 16 = enhavo estas dosiero anstataŭ teksto), la longo sur 4 bajtoj, poste la datumoj. La bitoj estas skribitaj en la plej malaltan biton de la ruĝa, verda kaj blua kanaloj de la maldiafanaj rastrumeroj (alfa ≥ 250 el 255, eta marĝeno kiu kovras la rondigojn de koloradministrado de la retumilo ĉe iuj bildoj); la alfa kanalo neniam estas modifita."
+msgstr "Kaplinio de 9 bajtoj: KRY1, unu flaga bajto (1 = ĉifrita AES-256, 2 = subskribita PGP, 4 = ĉifrita PGP por ricevanto, 8 = bilderoj dismetitaj per ŝlosilo, 16 = enhavo estas dosiero prefere ol teksto), la longo en 4 bajtoj, poste la datumoj. La bitoj estas skribitaj en la malplej signifa bito de la ruĝa, verda kaj blua kanaloj de la maldiafanaj bilderoj (alfa ≥ 250 el 255, malgranda marĝeno, kiu kovras la rondigojn de kolortrakto de la retumilo ĉe kelkaj bildoj); la alfa-kanalo neniam estas ŝanĝata."
 
-#: public/docs.html
 msgid "Un fichier caché commence par 2 octets pour la longueur de son nom, le nom en UTF-8, 1 octet pour la longueur de son type MIME, le type en UTF-8, puis ses octets bruts. Cette enveloppe prend la place du texte dans la suite normale (mot de passe, clé de répartition) ; elle n’est jamais combinée avec la signature ou le chiffrement PGP."
-msgstr "Kaŝita dosiero komenciĝas per 2 bajtoj por la longo de sia nomo, la nomo en UTF-8, 1 bajto por la longo de sia MIME-tipo, la tipo en UTF-8, poste siaj krudaj bajtoj. Tiu koverto prenas la lokon de la teksto en la normala sinsekvo (pasvorto, disiga ŝlosilo); ĝi neniam estas kombinita kun PGP-subskribado aŭ -ĉifrado."
+msgstr "Kaŝita dosiero komenciĝas per 2 bajtoj por la longo de sia nomo, la nomo en UTF-8, 1 bajto por la longo de sia MIME-tipo, la tipo en UTF-8, poste siaj krudaj bajtoj. Tiu koverto okupas la lokon de la teksto en la normala sinsekvo (pasvorto, dismeta ŝlosilo); ĝi neniam kombiniĝas kun la PGP-subskribo aŭ ĉifrado."
 
-#: public/docs.html
 msgid "Pour le support « Image », l’en-tête occupe toujours les 9 premiers octets des pixels opaques, dans l’ordre. Sans clé de répartition (drapeau 8 absent), les octets du message suivent directement, eux aussi dans l’ordre. Avec une clé de répartition, leurs positions parmi les pixels restants sont tirées pseudo-aléatoirement (HMAC-SHA256 en mode compteur, tirage de Durstenfeld) à partir de cette clé : la même clé redonne toujours le même tirage, ce qui permet de révéler le message sans rien stocker de plus dans l’image."
-msgstr "Por la portilo «Bildo», la kaplinio ĉiam okupas la unuajn 9 bajtojn de la maldiafanaj rastrumeroj, laŭvice. Sen disiga ŝlosilo (flago 8 forestanta), la bajtoj de la mesaĝo sekvas rekte, ankaŭ laŭvice. Kun disiga ŝlosilo, iliaj pozicioj inter la ceteraj rastrumeroj estas elektitaj pseŭdo-hazarde (HMAC-SHA256 en nombrila reĝimo, Durstenfeld-miksado) el tiu ŝlosilo: la sama ŝlosilo ĉiam redonas la saman elekton, kio ebligas malkaŝi la mesaĝon sen stokadi ion plian en la bildo."
+msgstr "Por la portilo « Bildo », la kaplinio ĉiam okupas la unuajn 9 bajtojn de la maldiafanaj bilderoj, en ordo. Sen dismeta ŝlosilo (flago 8 forestanta), la bajtoj de la mesaĝo sekvas rekte, ankaŭ en ordo. Kun dismeta ŝlosilo, iliaj pozicioj inter la restantaj bilderoj estas pseŭdo-hazarde elektitaj (HMAC-SHA256 en nombrila reĝimo, Durstenfeld-elekto) laŭ tiu ŝlosilo: la sama ŝlosilo ĉiam redonas la saman elekton, kio ebligas malkaŝi la mesaĝon sen stoki ion ajn plian en la bildo."
 
-#: public/docs.html
 msgid "Le même en-tête sert de base aux trois supports. Pour « Mots », chaque mot d’une liste fixe de 2048 mots porte 11 bits (liste BIP-0039, domaine public) ; un bourrage aléatoire complète toujours la sortie à 140 mots au minimum. Pour « Caractères invisibles », chaque bit est un caractère U+200B ou U+200C, réparti dans le texte porteur."
-msgstr "La sama kaplinio servas kiel bazo por la tri portiloj. Ĉe «Vortoj», ĉiu vorto el fiksa listo de 2048 vortoj portas 11 bitojn (listo BIP-0039, publika havaĵo); hazarda plenigaĵo ĉiam kompletigas la eligon al almenaŭ 140 vortoj. Ĉe «Nevideblaj signoj», ĉiu bito estas signo U+200B aŭ U+200C, disigita en la portan tekston."
+msgstr "La sama kaplinio servas kiel bazo por la tri portiloj. Por « Vortoj », ĉiu vorto el fiksa listo de 2048 vortoj portas 11 bitojn (listo BIP-0039, publika havaĵo); hazarda plenigo ĉiam kompletigas la eligon al minimume 140 vortoj. Por « Nevideblaj signoj », ĉiu bito estas signo U+200B aŭ U+200C, disigita en la porta teksto."
 
-#: public/docs.html
 msgid "Tout se passe dans ton navigateur : aucun envoi, aucun cookie. Tout ce que tu saisis (message, mots de passe, clés) et les images que tu charges sont effacés quand tu fermes l’onglet, et le bouton « Supprimer l’image » les efface immédiatement. Seul le choix de langue est gardé dans ce navigateur. Le code est sous licence Apache-2.0."
-msgstr "Ĉio okazas en via retumilo: neniuj alŝutoj, neniuj kuketoj. Ĉio, kion vi tajpas (mesaĝo, pasvortoj, ŝlosiloj) kaj la bildoj, kiujn vi ŝargas, estas forviŝitaj kiam vi fermas la langeton, kaj la butono «Forigi la bildon» forviŝas ilin tuj. Nur la lingvoelekto estas konservita en ĉi tiu retumilo. La kodo havas permesilon Apache-2.0."
+msgstr "Ĉio okazas en via retumilo: neniu sendo, neniu kuketo. Ĉio, kion vi entajpas (mesaĝo, pasvortoj, ŝlosiloj) kaj la bildoj, kiujn vi ŝargas, estas forviŝataj, kiam vi fermas la langeton, kaj la butono « Forigi la bildon » forviŝas ilin tuj. Nur la lingvoelekto estas konservata en ĉi tiu retumilo. La kodo estas sub la permesilo Apache-2.0."
 
-#: public/docs.html
 msgid "Ce comportement se règle dans le panneau ⚙ de la barre latérale (menu ☰ sur mobile), à côté du choix de langue : décoche « Tout effacer en quittant la page » si tu préfères retrouver ton brouillon en revenant, par exemple depuis cette documentation. Le réglage lui-même est gardé dans ce navigateur, comme le choix de langue."
-msgstr "Tiu konduto agordeblas en la panelo ⚙ de la flanka strio (menuo ☰ sur poŝtelefono), apud la lingvoelekto: malmarku «Forviŝi ĉion forlasante la paĝon», se vi preferas retrovi vian skizon revenante, ekzemple el tiu ĉi dokumentaro. La agordo mem estas konservita en ĉi tiu retumilo, kiel la lingvoelekto."
+msgstr "Tiu konduto agordeblas en la panelo ⚙ de la flanka breto (menuo ☰ sur poŝtelefono), apud la lingvoelekto: malmarku « Tute forviŝi forlasante la paĝon » se vi preferas retrovi vian malneton revenante, ekzemple el ĉi tiu dokumentado. La agordo mem estas konservata en ĉi tiu retumilo, same kiel la lingvoelekto."
 
-#: public/docs.html
 msgid "Kryptik est un site 100 % statique, servi par GitHub Pages en HTTPS, ce que le chiffrement du navigateur (Web Crypto) exige : rien d’autre à configurer."
-msgstr "Kryptik estas 100%-e senmova retejo, servata per GitHub Pages per HTTPS, kion postulas la ĉifrado de la retumilo (Web Crypto): nenio alia agordindas."
+msgstr "Kryptik estas 100%-e statika retejo, servata de GitHub Pages per HTTPS, kion la ĉifrado de la retumilo (Web Crypto) postulas: nenio alia por agordi."
 
-#: public/docs.html
-msgid "Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale. L’adresse du site suit la forme https://github.com/Hansarmark/Kryptik."
-msgstr "La laborfluo .github/workflows/pages.yml konvertas la tradukojn kaj poste publikigas la enhavon de public/ ĉe ĉiu puŝo al la ĉefa branĉo. La reteja adreso sekvas la formon https://github.com/Hansarmark/Kryptik."
+msgid "Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale."
+msgstr "La laborfluo .github/workflows/pages.yml konvertas la tradukojn kaj poste publikigas la enhavon de public/ ĉe ĉiu puŝo al la ĉefa branĉo."
 
-#: public/docs.html
 msgid "Le guide de contribution (CONTRIBUTING.md, à la racine du dépôt) explique comment signaler un bug, proposer une amélioration et vérifier tes changements en local."
-msgstr "La kontribua gvidilo (CONTRIBUTING.md, ĉe la radiko de la deponejo) klarigas, kiel raporti cimon, proponi plibonigon kaj kontroli viajn ŝanĝojn loke."
+msgstr "La kontribua gvidilo (CONTRIBUTING.md, ĉe la radiko de la deponejo) klarigas kiel signali cimon, proponi plibonigon kaj kontroli viajn ŝanĝojn loke."
 
-#: public/docs.html
 msgid "Pour ajouter une langue : copie locales/kryptik.pot vers locales/&lt;code&gt;.po, renseigne l’en-tête (Language, X-Native-Name) et traduis les msgstr, à la main ou avec Poedit. La conversion en JSON se fait toute seule dans la CI, et le sélecteur de langue apparaît dès que la langue est prête."
-msgstr "Por aldoni lingvon: kopiu locales/kryptik.pot al locales/<code>.po, plenigu la kaplinion (Language, X-Native-Name) kaj traduku la msgstr-ojn, permane aŭ per Poedit. La konverto al JSON okazas aŭtomate en CI, kaj la lingvoelektilo aperas tuj kiam la lingvo pretas."
+msgstr "Por aldoni lingvon: kopiu locales/kryptik.pot al locales/&lt;kodo&gt;.po, plenigu la kaplinion (Language, X-Native-Name) kaj traduku la msgstr-ojn, mane aŭ per Poedit. La konvertado al JSON okazas memstare en la CI, kaj la lingvoelektilo aperas tuj kiam la lingvo pretas."
 
-#: public/credits.html
 msgid "Kryptik — Crédits"
-msgstr "Kryptik — Kontribuintoj"
+msgstr "Kryptik — Dankoj"
 
-#: public/credits.html
 msgid "Crédits"
-msgstr "Kontribuintoj"
+msgstr "Dankoj"
 
-#: public/credits.html
 msgid "Logiciel"
 msgstr "Programaro"
 
-#: public/credits.html
 msgid "Kryptik est un logiciel libre, sous licence Apache-2.0."
-msgstr "Kryptik estas libera programaro, laŭ permesilo Apache-2.0."
+msgstr "Kryptik estas libera programaro, sub la permesilo Apache-2.0."
 
-#: public/credits.html
 msgid "Composants"
-msgstr "Eroj"
+msgstr "Komponantoj"
 
-#: public/credits.html
 msgid "signature et chiffrement OpenPGP"
-msgstr "OpenPGP-subskribado kaj -ĉifrado"
+msgstr "OpenPGP-subskribo kaj -ĉifrado"
 
-#: public/credits.html
 msgid "police de caractères"
 msgstr "tiparo"
 
-#: public/credits.html
 msgid "liste de 2048 mots anglais (BIP-39, domaine public), utilisée pour le support « Mots »"
-msgstr "listo de 2048 anglaj vortoj (BIP-39, publika havaĵo), uzata por la portilo «Vortoj»"
+msgstr "listo de 2048 anglaj vortoj (BIP-39, publika havaĵo), uzata por la portilo « Vortoj »"
 
-#: public/credits.html
 msgid "Services tiers"
-msgstr "Triaflankaj servoj"
+msgstr "Triaj servoj"
 
-#: public/credits.html
 msgid "Aucun. Kryptik ne contacte aucun serveur : tout se passe dans ce navigateur, sans cookie ni traceur. Site statique, installable et utilisable hors ligne."
-msgstr "Neniu. Kryptik kontaktas neniun servilon: ĉio okazas en ĉi tiu retumilo, sen kuketo nek spurilo. Senmova retejo, instalebla kaj uzebla eksterrete."
+msgstr "Neniu. Kryptik kontaktas neniun servilon: ĉio okazas en ĉi tiu retumilo, sen kuketo nek spurilo. Statika retejo, instalebla kaj uzebla eksterrete."
 
-#: public/js/app.js
 msgid "Dépose une image ici, ou touche pour en choisir une"
-msgstr "Demetu bildon ĉi tien, aŭ tuŝetu por elekti unu"
+msgstr "Demetu bildon ĉi tie, aŭ tuŝu por elekti unu"
 
-#: public/js/app.js
 msgid "Dépose l’image reçue ici, ou touche pour la choisir"
-msgstr "Demetu la ricevitan bildon ĉi tien, aŭ tuŝetu por elekti ĝin"
+msgstr "Demetu la ricevitan bildon ĉi tie, aŭ tuŝu por elekti ĝin"
 
-#: public/js/app.js
 msgid "Importer le message depuis un fichier texte"
-msgstr "Importi la mesaĝon el tekstdosiero"
+msgstr "Importi la mesaĝon el teksta dosiero"
 
-#: public/js/app.js
 msgid "Importer le texte reçu depuis un fichier"
 msgstr "Importi la ricevitan tekston el dosiero"
 
-#: public/js/app.js
 msgid "Chuchote dans les pixels."
-msgstr "Flustru en la rastrumerojn."
+msgstr "Flustru en la bilderoj."
 
-#: public/js/app.js
 msgid "Ton secret, déguisé en photo."
 msgstr "Via sekreto, alivestita kiel foto."
 
-#: public/js/app.js
 msgid "Rien à signaler sur cette image."
-msgstr "Nenio raportinda pri ĉi tiu bildo."
+msgstr "Nenio por signali pri ĉi tiu bildo."
 
-#: public/js/app.js
 msgid "Un message, zéro indice."
-msgstr "Unu mesaĝo, nul indicoj."
+msgstr "Mesaĝo, nula indico."
 
-#: public/js/app.js
 msgid "Les pixels savent tenir leur langue."
-msgstr "La rastrumeroj scias silenti."
+msgstr "La bilderoj scipovas silenti."
 
-#: public/js/app.js
 msgid "Une suite de mots ordinaires qui n’a aucun sens à la lecture : passe les filtres automatiques et un simple coup d’œil, pas quelqu’un qui la lit vraiment. Même un message court demande plus de 130 mots."
-msgstr "Sinsekvo de ordinaraj vortoj, kiu havas neniun sencon dum legado: ĝi preterpasas aŭtomatajn filtrojn kaj simplan rigardon, sed ne iun, kiu vere legas ĝin. Eĉ mallonga mesaĝo postulas pli ol 130 vortojn."
+msgstr "Sinsekvo de ordinaraj vortoj, sensenca ĉe legado: trapasas la aŭtomatajn filtrilojn kaj simplan ekrigardon, sed ne iun, kiu vere legas ĝin. Eĉ mallonga mesaĝo postulas pli ol 130 vortojn."
 
-#: public/js/app.js
 msgid "Des caractères invisibles glissés dans un texte que tu écris, qui paraît inchangé. Plus faible : convient à une note ou un document, pas à un texte que quelqu’un va vérifier de près."
-msgstr "Nevideblaj signoj ŝovitaj en tekston, kiun vi verkas, kiu ŝajnas senŝanĝa. Pli malforta: taŭgas por noto aŭ dokumento, ne por teksto, kiun iu zorge kontrolos."
+msgstr "Nevideblaj signoj enŝovitaj en teksto, kiun vi skribas, kiu ŝajnas senŝanĝa. Pli malforta: taŭgas por noto aŭ dokumento, ne por teksto, kiun iu zorge kontrolos."
 
-#: public/js/app.js
 msgid "{n} octets"
 msgstr "{n} bajtoj"
 
-#: public/js/app.js
 msgid "Image illisible."
 msgstr "Nelegebla bildo."
 
-#: public/js/app.js
 msgid "Fichier caché illisible : il a probablement été altéré."
-msgstr "Kaŝita dosiero nelegebla: ĝi verŝajne difektiĝis."
+msgstr "Nelegebla kaŝita dosiero: ĝi verŝajne estis difektita."
 
-#: public/js/app.js
 msgid "La bibliothèque PGP n’a pas pu se charger."
 msgstr "La PGP-biblioteko ne povis ŝargiĝi."
 
-#: public/js/app.js
 msgid "Clé publique du destinataire illisible."
-msgstr "Publika ŝlosilo de la ricevonto nelegebla."
+msgstr "Nelegebla publika ŝlosilo de la ricevanto."
 
-#: public/js/app.js
 msgid "Clé PGP illisible ou phrase secrète incorrecte."
-msgstr "PGP-ŝlosilo nelegebla aŭ malĝusta pasfrazo."
+msgstr "Nelegebla PGP-ŝlosilo aŭ malĝusta sekreta frazo."
 
-#: public/js/app.js
 msgid "Échec du chiffrement PGP pour le destinataire."
-msgstr "PGP-ĉifrado por la ricevonto malsukcesis."
+msgstr "Malsukceso de la PGP-ĉifrado por la ricevanto."
 
-#: public/js/app.js
 msgid "Ce message est chiffré pour un destinataire PGP : colle ta clé privée (section « Déchiffrer avec ma clé privée PGP »)."
-msgstr "Tiu ĉi mesaĝo estas ĉifrita por PGP-ricevonto: algluu vian privatan ŝlosilon (sekcio «Malĉifri per mia privata PGP-ŝlosilo»)."
+msgstr "Ĉi tiu mesaĝo estas ĉifrita por PGP-ricevanto: algluu vian privatan ŝlosilon (sekcio « Malĉifri per mia privata PGP-ŝlosilo »)."
 
-#: public/js/app.js
 msgid "Clé privée PGP illisible ou phrase secrète incorrecte."
-msgstr "Privata PGP-ŝlosilo nelegebla aŭ malĝusta pasfrazo."
+msgstr "Nelegebla privata PGP-ŝlosilo aŭ malĝusta sekreta frazo."
 
-#: public/js/app.js
 msgid "Message PGP illisible : il a probablement été altéré."
-msgstr "PGP-mesaĝo nelegebla: ĝi verŝajne difektiĝis."
+msgstr "Nelegebla PGP-mesaĝo: ĝi verŝajne estis difektita."
 
-#: public/js/app.js
 msgid "Déchiffrement impossible : clé privée incorrecte, ou message corrompu."
-msgstr "Malĉifrado neebla: malĝusta privata ŝlosilo aŭ difektita mesaĝo."
+msgstr "Malĉifrado neebla: malĝusta privata ŝlosilo, aŭ difektita mesaĝo."
 
-#: public/js/app.js
 msgid "Signature valide (clé {id})."
 msgstr "Valida subskribo (ŝlosilo {id})."
 
-#: public/js/app.js
 msgid "Signature invalide, ou clé qui ne correspond pas ({id})."
-msgstr "Nevalida subskribo, aŭ ŝlosilo kiu ne kongruas ({id})."
+msgstr "Nevalida subskribo, aŭ nekongrua ŝlosilo ({id})."
 
-#: public/js/app.js
 msgid "Message signé, mais aucune clé publique d’expéditeur fournie pour vérifier."
-msgstr "Mesaĝo subskribita, sed neniu publika ŝlosilo de sendinto estis donita por kontroli ĝin."
+msgstr "Subskribita mesaĝo, sed neniu publika ŝlosilo de sendinto provizita por kontroli."
 
-#: public/js/app.js
 msgid "Ce message est chiffré : saisis le mot de passe."
-msgstr "Tiu ĉi mesaĝo estas ĉifrita: tajpu la pasvorton."
+msgstr "Ĉi tiu mesaĝo estas ĉifrita: enigu la pasvorton."
 
-#: public/js/app.js
 msgid "Mot de passe incorrect."
 msgstr "Malĝusta pasvorto."
 
-#: public/js/app.js
 msgid "Texte illisible : un mot ne fait pas partie de la liste."
 msgstr "Nelegebla teksto: vorto ne apartenas al la listo."
 
-#: public/js/app.js
 msgid "Choisis d’abord une image."
-msgstr "Elektu unue bildon."
+msgstr "Unue elektu bildon."
 
-#: public/js/app.js
 msgid "Trop long : {need} octets pour {max} disponibles."
-msgstr "Tro longa: {need} bajtoj el {max} disponeblaj."
+msgstr "Tro longa: {need} bajtoj por {max} disponeblaj."
 
-#: public/js/app.js
 msgid "{n} octets sur {max} disponibles."
 msgstr "{n} bajtoj el {max} disponeblaj."
 
-#: public/js/app.js
 msgid "{n} mots environ."
-msgstr "Proksimume {n} vortoj."
+msgstr "proksimume {n} vortoj."
 
-#: public/js/app.js
 msgid "Écris d’abord un texte porteur."
-msgstr "Skribu unue portan tekston."
+msgstr "Unue skribu portan tekston."
 
-#: public/js/app.js
 msgid "{n} pixels modifiés sur {total} ({pct} %). À l’œil, impossible de les repérer."
-msgstr "{n} rastrumeroj modifitaj el {total} ({pct}%). Por la okulo, rimarki ilin estas neeble."
+msgstr "{n} ŝanĝitaj bilderoj el {total} ({pct} %). Per la okulo, neeble rimarki ilin."
 
-#: public/js/app.js
 msgid "Message trop long pour cette image."
 msgstr "Mesaĝo tro longa por ĉi tiu bildo."
 
-#: public/js/app.js
 msgid "Mission accomplie."
 msgstr "Misio plenumita."
 
-#: public/js/app.js
 msgid "L’image garde son secret. Envoie-la comme fichier ou document, pas comme photo : une messagerie la compresserait et le message serait perdu."
-msgstr "La bildo gardas sian sekreton. Sendu ĝin kiel dosieron aŭ dokumenton, ne kiel foton: mesaĝilo kunpremus ĝin kaj la mesaĝo perdiĝus."
+msgstr "La bildo konservas sian sekreton. Sendu ĝin kiel dosieron aŭ dokumenton, ne kiel foton: mesaĝilo densigus ĝin kaj la mesaĝo perdiĝus."
 
-#: public/js/app.js
 msgid "Le message est caché dans une suite de mots ordinaires. Envoie-le tel quel, collé dans un message ou un document : il ne se distingue pas d’un texte normal au premier coup d’œil et passe la plupart des filtres automatiques."
-msgstr "La mesaĝo estas kaŝita en sinsekvo de ordinaraj vortoj. Sendu ĝin tia, kia ĝi estas, algluita en mesaĝon aŭ dokumenton: ĝi ne distingiĝas de ordinara teksto ĉe unua rigardo kaj preterpasas la plimulton da aŭtomataj filtroj."
+msgstr "La mesaĝo estas kaŝita en sinsekvo de ordinaraj vortoj. Sendu ĝin tia, kia ĝi estas, algluitan en mesaĝon aŭ dokumenton: ĝi ne distingiĝas de normala teksto ĉe unua ekrigardo kaj trapasas la plimulton de aŭtomataj filtriloj."
 
-#: public/js/app.js
 msgid "Le message est caché dans des caractères invisibles glissés dans ton texte porteur, qui paraît inchangé à l’écran. Il ne résiste pas à quelqu’un qui colle le texte dans un outil montrant les caractères invisibles, ou qui le retape à la main."
-msgstr "La mesaĝo estas kaŝita en nevideblaj signoj ŝovitaj en vian portan tekston, kiu ŝajnas senŝanĝa sur ekrano. Ĝi ne rezistas al iu, kiu algluas la tekston en ilon montrantan la nevideblajn signojn, aŭ kiu retajpas ĝin permane."
+msgstr "La mesaĝo estas kaŝita en nevideblaj signoj enŝovitaj en via porta teksto, kiu ŝajnas senŝanĝa sur la ekrano. Ĝi ne rezistas al iu, kiu algluas la tekston en ilon montrantan la nevideblajn signojn, aŭ kiu retajpas ĝin mane."
 
-#: public/js/app.js
 msgid "Revoir l’image"
-msgstr "Reiri al la bildo"
+msgstr "Rerigardi la bildon"
 
-#: public/js/app.js
 msgid "Voir les pixels modifiés"
-msgstr "Vidi la modifitajn rastrumerojn"
+msgstr "Vidi la ŝanĝitajn bilderojn"
 
-#: public/js/app.js
 msgid "Extension d’origine (.{ext})"
-msgstr "Originala sufikso (.{ext})"
+msgstr "Origina sufikso (.{ext})"
 
-#: public/js/app.js
 msgid "Extension d’origine (format non géré)"
-msgstr "Originala sufikso (nesubtenata formato)"
+msgstr "Origina sufikso (nesubtenata formato)"
 
-#: public/js/app.js
 msgid "Le .{ext} perd des pixels à chaque enregistrement et détruirait ton message. Kryptik garde donc une vraie image PNG, simplement nommée .{ext}. Elle s’ouvre normalement, mais une appli qui la recompresse efface le message."
-msgstr ".{ext} perdas rastrumerojn ĉe ĉiu konservado kaj detruus vian mesaĝon. Do Kryptik konservas veran PNG-bildon, simple nomatan .{ext}. Ĝi malfermiĝas normale, sed aplikaĵo, kiu rekunpremas ĝin, forviŝas la mesaĝon."
+msgstr "La .{ext} perdas bilderojn ĉe ĉiu konservo kaj detruus vian mesaĝon. Kryptik do konservas veran PNG-bildon, simple nomitan .{ext}. Ĝi malfermiĝas normale, sed aplikaĵo, kiu redensigas ĝin, forviŝas la mesaĝon."
 
-#: public/js/app.js
 msgid "Le fichier sera réellement encodé en .{ext}, sans perte. Kryptik vérifie que le message survit avant d’enregistrer."
-msgstr "La dosiero estos reale kodita kiel .{ext}, senperde. Kryptik kontrolas, ke la mesaĝo postvivas antaŭ ol konservi."
+msgstr "La dosiero estos vere kodigita en .{ext}, senperde. Kryptik kontrolas, ke la mesaĝo postvivas, antaŭ ol konservi."
 
-#: public/js/app.js
 msgid "Ton navigateur n’a pas pu encoder du .{ext} sans perte : le fichier est une image PNG nommée .{ext}."
-msgstr "Via retumilo ne povis kodi .{ext} senperde: la dosiero estas PNG-bildo nomata .{ext}."
+msgstr "Via retumilo ne povis senperde kodigi .{ext}: la dosiero estas PNG-bildo nomita .{ext}."
 
-#: public/js/app.js
 msgid "Copié !"
 msgstr "Kopiita!"
 
-#: public/js/app.js
 msgid "Génération en cours…"
-msgstr "Generante…"
+msgstr "Generado daŭras…"
 
-#: public/js/app.js
 msgid "Paire de clés générée."
-msgstr "Ŝlosilparo generita."
+msgstr "Ŝlosila paro generita."
 
-#: public/js/app.js
 msgid "Échec de la génération."
-msgstr "Generado malsukcesis."
+msgstr "Malsukceso de la generado."
 
-#: public/js/app.js
 msgid "Message signé en PGP, mais la bibliothèque n’a pas pu se charger pour vérifier."
 msgstr "Mesaĝo subskribita per PGP, sed la biblioteko ne povis ŝargiĝi por kontroli."
 
-#: public/js/app.js
 msgid "Message signé par la clé {id}. Colle la clé publique de l’expéditeur (menu ci-dessus) puis relance pour vérifier."
-msgstr "Mesaĝo subskribita per ŝlosilo {id}. Algluu la publikan ŝlosilon de la sendinto (menuo supre) kaj poste relanĉu por kontroli."
+msgstr "Mesaĝo subskribita per la ŝlosilo {id}. Algluu la publikan ŝlosilon de la sendinto (supra menuo) kaj poste restartu por kontroli."
 
-#: public/js/app.js
 msgid "Clé publique illisible : signature non vérifiée."
-msgstr "Publika ŝlosilo nelegebla: subskribo ne kontrolita."
+msgstr "Nelegebla publika ŝlosilo: subskribo ne kontrolita."
 
-#: public/js/app.js
 msgid "Aucun message trouvé. L’image a peut-être été compressée ou modifiée depuis."
-msgstr "Neniu mesaĝo trovita. La bildo eble estis kunpremita aŭ modifita poste."
+msgstr "Neniu mesaĝo trovita. La bildo eble estis densigita aŭ ŝanĝita poste."
 
-#: public/js/app.js
 msgid "Données corrompues : l’image a probablement été recompressée."
-msgstr "Difektitaj datumoj: la bildo verŝajne estis rekunpremita."
+msgstr "Difektitaj datumoj: la bildo verŝajne estis redensigita."
 
-#: public/js/app.js
 msgid "Ce message répartit ses pixels selon une clé : indique la clé de répartition utilisée pour le cacher."
-msgstr "Tiu ĉi mesaĝo disigas siajn rastrumerojn laŭ ŝlosilo: indiku la disigan ŝlosilon uzitan por kaŝi ĝin."
+msgstr "Ĉi tiu mesaĝo dismetas siajn bilderojn laŭ ŝlosilo: indiku la dismetan ŝlosilon uzitan por kaŝi ĝin."
 
-#: public/js/app.js
 msgid "Aucun message trouvé dans ce texte."
-msgstr "Neniu mesaĝo trovita en tiu ĉi teksto."
+msgstr "Neniu mesaĝo trovita en ĉi tiu teksto."
 
-#: public/js/app.js
 msgid "Données corrompues : le texte a probablement été modifié."
-msgstr "Difektitaj datumoj: la teksto verŝajne estis modifita."
+msgstr "Difektitaj datumoj: la teksto verŝajne estis ŝanĝita."
 
-#: public/js/app.js
 msgid "Fichier récupéré : {name} ({size})."
-msgstr "Dosiero rekuperita: {name} ({size})."
+msgstr "Dosiero reprenita: {name} ({size})."
 
-#: public/js/layout.js
 msgid "Outil"
 msgstr "Ilo"
 
-#: public/js/layout.js
 msgid "stéganographie · 100 % local"
 msgstr "steganografio · 100% loka"
 
-#: public/js/layout.js
 msgid "Menu"
 msgstr "Menuo"
 
-#: public/js/layout.js
 msgid "Navigation principale"
 msgstr "Ĉefa navigado"
 
-#: public/js/layout.js
 msgid "Réglages"
 msgstr "Agordoj"
 
-#: public/js/layout.js
 msgid "Tout effacer en quittant la page"
-msgstr "Forviŝi ĉion forlasante la paĝon"
+msgstr "Tute forviŝi forlasante la paĝon"
 
-#: public/js/layout.js
 msgid "Recommandé : vide le message, les mots de passe, les clés, l’image et les textes en fermant l’onglet ou en changeant de page."
-msgstr "Rekomendita: malplenigas la mesaĝon, pasvortojn, ŝlosilojn, la bildon kaj la tekstojn fermante la langeton aŭ forlasante la paĝon."
+msgstr "Rekomendata: malplenigas la mesaĝon, la pasvortojn, la ŝlosilojn, la bildon kaj la tekstojn, fermante la langeton aŭ ŝanĝante paĝon."
 
-#: public/js/layout.js
 msgid "Langue"
 msgstr "Lingvo"
 
-#: public/js/layout.js
 msgid "Licence"
 msgstr "Permesilo"

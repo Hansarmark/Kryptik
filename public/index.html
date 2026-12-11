@@ -91,7 +91,7 @@
 <label class="field" id="pw-h-confirm-wrap" hidden><span data-i18n="Confirme le mot de passe">Confirme le mot de passe</span>
 <input type="password" id="pw-h-confirm" autocomplete="new-password" spellcheck="false"></label>
 <label class="opt"><input type="checkbox" class="show-pw" data-target="pw-h pw-h-confirm"> <span data-i18n="Afficher le mot de passe">Afficher le mot de passe</span></label>
-<p class="hint bad" id="pw-confirm-err" hidden data-i18n="Les deux mots de passe ne correspondent pas.">Les deux mots de passe ne correspondent pas.</p>
+<p class="hint bad" id="pw-confirm-err" hidden role="alert" data-i18n="Les deux mots de passe ne correspondent pas.">Les deux mots de passe ne correspondent pas.</p>
 <p class="hint" data-i18n="Avec un mot de passe, le message est aussi chiffré (AES-256).">Avec un mot de passe, le message est aussi chiffré (AES-256).</p>
 
 <details>
@@ -133,7 +133,7 @@
 <button class="btn alt" id="del-h" type="button" hidden data-i18n="Supprimer l’image">Supprimer l’image</button>
 </div>
 
-<div class="out" id="out-h" hidden>
+<div class="out" id="out-h" hidden role="status">
 <p class="ok"></p>
 <img id="res" alt="Image contenant le message caché" data-i18n-alt="Image contenant le message caché">
 <canvas id="diff" hidden role="img" aria-label="Carte des pixels modifiés, en rouge" data-i18n-aria-label="Carte des pixels modifiés, en rouge"></canvas>

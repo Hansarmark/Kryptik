@@ -494,7 +494,7 @@ msgid "Kryptik est un site 100 % statique, servi par GitHub Pages en HTTPS, ce q
 msgstr ""
 
 #: public/docs.html
-msgid "Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale. L’adresse du site suit la forme https://&lt;compte&gt;.github.io/&lt;dépôt&gt;/."
+msgid "Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale."
 msgstr ""
 
 #: public/docs.html
