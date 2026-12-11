@@ -273,6 +273,10 @@ msgid "Révéler le message"
 msgstr "Revelar el mensaje"
 
 #: public/index.html
+msgid "Copier le message"
+msgstr "Copiar el mensaje"
+
+#: public/index.html
 msgid "Tout se passe dans ton navigateur : l’image et le texte ne partent nulle part. Kryptik range chaque bit du message dans le dernier bit des canaux rouge, vert et bleu des pixels, puis enregistre le résultat sans perte."
 msgstr "Todo ocurre en tu navegador: la imagen y el texto no van a ningún sitio. Kryptik guarda cada bit del mensaje en el último bit de los canales rojo, verde y azul de los píxeles, y guarda el resultado sin pérdida."
 
@@ -493,8 +497,8 @@ msgid "Kryptik est un site 100 % statique, servi par GitHub Pages en HTTPS, ce q
 msgstr "Kryptik es un sitio 100 % estático, servido por GitHub Pages por HTTPS, algo que exige el cifrado del navegador (Web Crypto): nada más que configurar."
 
 #: public/docs.html
-msgid "Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale. L’adresse du site suit la forme https://github.com/Hansarmark/Kryptik."
-msgstr "El workflow .github/workflows/pages.yml convierte las traducciones y publica el contenido de public/ en cada push a la rama principal. La dirección del sitio sigue la forma https://github.com/Hansarmark/Kryptik."
+msgid "Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale. L’adresse du site suit la forme https://&lt;compte&gt;.github.io/&lt;dépôt&gt;/."
+msgstr "El workflow .github/workflows/pages.yml convierte las traducciones y publica el contenido de public/ en cada push a la rama principal. La dirección del sitio sigue la forma https://<cuenta>.github.io/<repo>/."
 
 #: public/docs.html
 msgid "Le guide de contribution (CONTRIBUTING.md, à la racine du dépôt) explique comment signaler un bug, proposer une amélioration et vérifier tes changements en local."
