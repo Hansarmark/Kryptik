@@ -22,7 +22,7 @@ const SUP_NOTE = {
   invisible: N_("Des caractères invisibles glissés dans un texte que tu écris, qui paraît inchangé. Plus faible : convient à une note ou un document, pas à un texte que quelqu’un va vérifier de près.")
 };
 let imgH = null, imgR = null, blobOut = null, origName = "image", origExt = "", outCanvas = null, lastAll = null, showDiff = false;
-let lastKind = null, lastTextOut = "", shareSupported = false, msgFileLoaded = false, txtFileLoaded = false;
+let lastKind = null, lastTextOut = "", lastRevealedText = "", shareSupported = false, msgFileLoaded = false, txtFileLoaded = false;
 let pgpPrivFileLoaded = false, pgpEncPubFileLoaded = false, pgpPubFileLoaded = false, pgpDecPrivFileLoaded = false;
 let hideFile = null, revealedFile = null;
 
@@ -183,7 +183,6 @@ async function randomOrder(rk, n, k) {
 function headerAad(flags, n) {
   return new Uint8Array([...MAGIC, flags & ~8, (n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]);
 }
-
 function encodeFileEnvelope(name, mime, bytes) {
   const nameBytes = enc.encode(name || "fichier").slice(0, 65535), mimeBytes = enc.encode(mime || "application/octet-stream").slice(0, 255);
   const head = new Uint8Array(2 + nameBytes.length + 1 + mimeBytes.length);
@@ -712,6 +711,7 @@ $("del-r").onclick = () => {
   $("go-r").disabled = true; $("del-r").hidden = true; $("out-r").hidden = true;
   $("txt").textContent = ""; $("sr").textContent = ""; $("sig-res").textContent = "";
   revealedFile = null; $("file-r-box").hidden = true;
+  lastRevealedText = ""; $("cp-r-box").hidden = true;
 };
 
 async function verify(m, s) {
@@ -733,9 +733,17 @@ $("dl-r").onclick = () => {
   a.href = url; a.download = revealedFile.name || "fichier"; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
+$("cp-r").onclick = async () => {
+  if (!lastRevealedText) return;
+  try { await navigator.clipboard.writeText(lastRevealedText); }
+  catch (e) { try { const r = document.createRange(); r.selectNodeContents($("sr")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand("copy"); sel.removeAllRanges(); } catch (e2) { /* ignoré */ } }
+  const old = $("cp-r").textContent; $("cp-r").textContent = t("Copié !");
+  setTimeout(() => { $("cp-r").textContent = old; }, 1500);
+};
 $("go-r").onclick = async () => {
   const out = $("out-r"), pre = $("txt");
   out.classList.remove("err"); out.hidden = false; $("sig-res").textContent = ""; $("file-r-box").hidden = true; revealedFile = null;
+  $("cp-r-box").hidden = true; lastRevealedText = "";
   try {
     const s = supR();
     let buf, noMsg, corrupt;
@@ -775,6 +783,7 @@ $("go-r").onclick = async () => {
     } else {
       const { txt, note } = res;
       $("sr").textContent = txt; scramble(pre, txt, Math.min(1800, 400 + txt.length * 12)); $("sig-res").textContent = note;
+      lastRevealedText = txt; $("cp-r-box").hidden = false;
     }
   } catch (e) { out.classList.add("err"); pre.textContent = e.message; $("sr").textContent = e.message; }
 };
@@ -795,6 +804,7 @@ function wipeAll() {
   $("name-pgp-pub").textContent = t(K_FILE_PGP); $("name-pgp-dec-priv").textContent = t(K_FILE_PGP);
   setHideFile(null); revealedFile = null; $("file-r-box").hidden = true;
   $("pw-h-confirm-wrap").hidden = true; $("pw-confirm-err").hidden = true;
+  lastRevealedText = ""; $("cp-r-box").hidden = true;
 }
 function maybeWipe() {
   if (!window.KRYPTIK_SETTINGS || window.KRYPTIK_SETTINGS.wipeOnLeave()) wipeAll();
