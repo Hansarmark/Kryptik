@@ -8,6 +8,47 @@ const HEAD = 9, METER = 20;
 const enc = new TextEncoder(), dec = new TextDecoder();
 const $ = (i) => document.getElementById(i);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let pxWorker = null, pxReqId = 0;
+const pxPending = new Map();
+function getPxWorker() {
+  if (!pxWorker) {
+    pxWorker = new Worker("js/pixel-worker.js");
+    pxWorker.onmessage = (e) => {
+      const { id, ok, result, error } = e.data, p = pxPending.get(id);
+      if (!p) return;
+      pxPending.delete(id);
+      ok ? p.resolve(result) : p.reject(error);
+    };
+  }
+  return pxWorker;
+}
+function pxCall(type, payload, transfer) {
+  return new Promise((resolve, reject) => {
+    const id = ++pxReqId;
+    pxPending.set(id, { resolve, reject });
+    getPxWorker().postMessage({ id, type, payload }, transfer || []);
+  });
+}
+
+let pgpLoad = null;
+function ensurePgp() {
+  if (window.openpgp) return Promise.resolve();
+  if (!pgpLoad) {
+    pgpLoad = new Promise((resolve) => {
+      const s = document.createElement("script");
+      s.src = "vendor/openpgp.min.js";
+      s.onload = () => resolve();
+      s.onerror = () => resolve();
+      document.head.appendChild(s);
+    });
+  }
+  return pgpLoad;
+}
+
+document.querySelectorAll("details").forEach((d) => {
+  if (d.querySelector('[id^="pgp-"]')) d.addEventListener("toggle", () => { if (d.open) ensurePgp(); });
+});
 const K_H = N_("Dépose une image ici, ou touche pour en choisir une");
 const K_R = N_("Dépose l’image reçue ici, ou touche pour la choisir");
 const K_FILE_MSG = N_("Importer le message depuis un fichier texte");
@@ -51,6 +92,7 @@ $("logo").onclick = () => scramble($("logo-t"), "Kryptik", 700);
 function mode(hide) {
   $("p-hide").hidden = !hide; $("p-reveal").hidden = hide;
   $("t-hide").setAttribute("aria-pressed", hide); $("t-reveal").setAttribute("aria-pressed", !hide);
+  document.body.dataset.mode = hide ? "hide" : "reveal";
 }
 $("t-hide").onclick = () => mode(true);
 $("t-reveal").onclick = () => mode(false);
@@ -62,12 +104,13 @@ document.querySelectorAll(".show-pw").forEach((c) => {
 function loadImage(file) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file), im = new Image();
-    im.onload = () => {
+    im.onload = async () => {
       const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
       const x = c.getContext("2d", { willReadFrequently: true });
       x.globalCompositeOperation = "copy";
       x.drawImage(im, 0, 0);
-      c.op = opaqueOf(x.getImageData(0, 0, c.width, c.height).data);
+      const data = x.getImageData(0, 0, c.width, c.height).data;
+      c.op = await pxCall("opaque", { buffer: data.buffer }, [data.buffer]);
       URL.revokeObjectURL(url); res(c);
     };
     im.onerror = () => {
@@ -206,6 +249,7 @@ async function buildPayload(msg, pw, sk, passphrase, recipientPub, fileEnvelope)
   const rcpt = (recipientPub || "").trim();
   if (fileEnvelope) { data = fileEnvelope; flags |= 16; }
   else if (rcpt) {
+    await ensurePgp();
     if (!window.openpgp) throw new Error(t("La bibliothèque PGP n’a pas pu se charger."));
     let encryptionKeys;
     try { encryptionKeys = await openpgp.readKey({ armoredKey: rcpt }); }
@@ -224,6 +268,7 @@ async function buildPayload(msg, pw, sk, passphrase, recipientPub, fileEnvelope)
     } catch (e) { throw new Error(t("Échec du chiffrement PGP pour le destinataire.")); }
     data = enc.encode(armored); flags |= 4;
   } else if (sk) {
+    await ensurePgp();
     if (!window.openpgp) throw new Error(t("La bibliothèque PGP n’a pas pu se charger."));
     let sig;
     try {
@@ -243,8 +288,9 @@ async function buildPayload(msg, pw, sk, passphrase, recipientPub, fileEnvelope)
   const n = data.length;
   return concat([new Uint8Array([...MAGIC, flags, (n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]), data]);
 }
-// déchiffre un message PGP destiné à un destinataire (bit2)
+// déchiffre un message PGP
 async function pgpDecryptForRecipient(armored) {
+  await ensurePgp();
   if (!window.openpgp) throw new Error(t("La bibliothèque PGP n’a pas pu se charger."));
   const skDec = $("pgp-dec-priv").value.trim();
   if (!skDec) throw new Error(t("Ce message est chiffré pour un destinataire PGP : colle ta clé privée (section « Déchiffrer avec ma clé privée PGP »)."));
@@ -443,38 +489,34 @@ function setHideFile(file, bytes) {
 wireFileDrop("drop-file-h", "file-to-hide", (file, bytes) => setHideFile(file, bytes));
 $("file-h-clear").onclick = () => { $("file-to-hide").value = ""; setHideFile(null); };
 
-function drawDiff(a, b, w, h) {
+async function drawDiff(a, b, w, h) {
   const c = $("diff"); c.width = w; c.height = h;
-  const x = c.getContext("2d"), d = x.createImageData(w, h); let n = 0;
-  for (let i = 0; i < a.length; i += 4) {
-    const ch = a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2];
-    if (ch) { n++; d.data.set([255, 70, 70, 255], i); } else d.data.set([a[i], a[i + 1], a[i + 2], 60], i);
-  }
-  x.putImageData(d, 0, 0);
+  const x = c.getContext("2d");
+  const { diffBuffer, n } = await pxCall("diff", { a: a.buffer, b: b.buffer, w, h }, [a.buffer, b.buffer]);
+  x.putImageData(new ImageData(new Uint8ClampedArray(diffBuffer), w, h), 0, 0);
   const L = I18N.lang(), f = (v) => v.toLocaleString(L);
   const pct = (100 * n / (w * h)).toLocaleString(L, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   $("stats").textContent = t("{n} pixels modifiés sur {total} ({pct} %). À l’œil, impossible de les repérer.", { n: f(n), total: f(w * h), pct });
 }
 
 async function hideInImage(all, out, scatterKey) {
-  const id = imgH.getContext("2d").getImageData(0, 0, imgH.width, imgH.height), orig = new Uint8ClampedArray(id.data);
-  const idx = carriers(id.data);
-  if (all.length * 8 > idx.length * 3) throw new Error(t("Message trop long pour cette image."));
+  const w = imgH.width, h = imgH.height;
+  const id = imgH.getContext("2d").getImageData(0, 0, w, h);
+  const orig = new Uint8ClampedArray(id.data);
   if (scatterKey) all[4] |= 8;
-  writeBits(id.data, all.slice(0, HEAD), (b) => bitPos(b, idx));
-  const data = all.slice(HEAD);
-  if (scatterKey) {
-    const remaining = idx.length * 3 - HEAD * 8, order = await randomOrder(scatterKey, remaining, data.length * 8);
-    writeBits(id.data, data, (b) => bitPos(HEAD * 8 + order[b], idx));
-  } else {
-    writeBits(id.data, data, (b) => bitPos(HEAD * 8 + b, idx));
+  let newBuf;
+  try {
+    newBuf = await pxCall("embed", { buffer: id.data.buffer, all, scatterKey }, [id.data.buffer]);
+  } catch (code) {
+    throw new Error(code === "TOO_LONG" ? t("Message trop long pour cette image.") : String(code));
   }
-  const o = document.createElement("canvas"); o.width = imgH.width; o.height = imgH.height;
-  o.getContext("2d").putImageData(id, 0, 0); outCanvas = o; lastAll = all; lastKind = "image";
+  const newPx = new Uint8ClampedArray(newBuf);
+  const o = document.createElement("canvas"); o.width = w; o.height = h;
+  o.getContext("2d").putImageData(new ImageData(newPx, w, h), 0, 0); outCanvas = o; lastAll = all; lastKind = "image";
   blobOut = await new Promise((r) => o.toBlob(r, "image/png"));
   const im = $("res"); if (im.src) URL.revokeObjectURL(im.src);
   im.src = URL.createObjectURL(blobOut);
-  drawDiff(orig, id.data, o.width, o.height);
+  await drawDiff(orig, newPx, o.width, o.height);
   $("diff").hidden = true; im.hidden = false; showDiff = false; setTg();
   $("fmt-box").hidden = false; $("name-box").hidden = false; $("tg").hidden = false;
   $("txt-out-box").hidden = true; $("cp").hidden = true; $("dl").hidden = false; $("sh").hidden = !shareSupported;
@@ -676,8 +718,10 @@ $("del-h").onclick = () => {
 
 $("gen").onclick = async function () {
   const m = $("gen-msg"); m.textContent = "";
-  if (!window.openpgp) { m.textContent = t("La bibliothèque PGP n’a pas pu se charger."); return; }
-  this.disabled = true; m.textContent = t("Génération en cours…");
+  this.disabled = true;
+  await ensurePgp();
+  if (!window.openpgp) { m.textContent = t("La bibliothèque PGP n’a pas pu se charger."); this.disabled = false; return; }
+  m.textContent = t("Génération en cours…");
   try {
     const k = await openpgp.generateKey({ type: "ecc", curve: "curve25519", userIDs: [{ name: "Kryptik" }], format: "armored" });
     $("pgp-priv").value = k.privateKey; $("pgp-pass").value = ""; $("gen-pub").value = k.publicKey;
@@ -715,6 +759,7 @@ $("del-r").onclick = () => {
 };
 
 async function verify(m, s) {
+  await ensurePgp();
   if (!window.openpgp) return t("Message signé en PGP, mais la bibliothèque n’a pas pu se charger pour vérifier.");
   const sg = await openpgp.readSignature({ armoredSignature: s });
   const id = sg.getSigningKeyIDs()[0].toHex().toUpperCase(), pub = $("pgp-pub").value.trim();
@@ -748,27 +793,20 @@ $("go-r").onclick = async () => {
     const s = supR();
     let buf, noMsg, corrupt;
     if (s === "image") {
-      const px = imgR.getContext("2d").getImageData(0, 0, imgR.width, imgR.height).data, idx = carriers(px);
-      const totalBits = idx.length * 3, total = Math.floor(totalBits / 8);
+      const px = imgR.getContext("2d").getImageData(0, 0, imgR.width, imgR.height).data;
+      const rk = $("rk-r").value.trim();
       noMsg = t("Aucun message trouvé. L’image a peut-être été compressée ou modifiée depuis.");
       corrupt = t("Données corrompues : l’image a probablement été recompressée.");
-      if (total < HEAD) throw new Error(noMsg);
-      const h = readBits(px, HEAD, (b) => bitPos(b, idx));
-      if (MAGIC.some((v, i) => h[i] !== v)) throw new Error(noMsg);
-      const n = ((h[5] << 24) | (h[6] << 16) | (h[7] << 8) | h[8]) >>> 0;
-      if (n > total - HEAD) throw new Error(corrupt);
-      let data;
-      if (h[4] & 8) {
-        const rk = $("rk-r").value.trim();
-        if (!rk) throw new Error(t("Ce message répartit ses pixels selon une clé : indique la clé de répartition utilisée pour le cacher."));
-        const remaining = totalBits - HEAD * 8, k = n * 8;
-        if (k > remaining) throw new Error(corrupt);
-        const order = await randomOrder(rk, remaining, k);
-        data = readBits(px, n, (b) => bitPos(HEAD * 8 + order[b], idx));
-      } else {
-        data = readBits(px, n, (b) => bitPos(HEAD * 8 + b, idx));
+      let r;
+      try {
+        r = await pxCall("extract", { buffer: px.buffer, rk }, [px.buffer]);
+      } catch (code) {
+        if (code === "NO_MESSAGE") throw new Error(noMsg);
+        if (code === "CORRUPT") throw new Error(corrupt);
+        if (code === "NEED_KEY") throw new Error(t("Ce message répartit ses pixels selon une clé : indique la clé de répartition utilisée pour le cacher."));
+        throw new Error(String(code));
       }
-      buf = concat([h, data]);
+      buf = concat([new Uint8Array(r.header), new Uint8Array(r.data)]);
     } else {
       noMsg = t("Aucun message trouvé dans ce texte.");
       corrupt = t("Données corrompues : le texte a probablement été modifié.");
