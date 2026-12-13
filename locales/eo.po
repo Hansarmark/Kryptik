@@ -364,17 +364,14 @@ msgstr "Por la portilo « Bildo », la kaplinio ĉiam okupas la unuajn 9 bajtojn
 msgid "Le même en-tête sert de base aux trois supports. Pour « Mots », chaque mot d’une liste fixe de 2048 mots porte 11 bits (liste BIP-0039, domaine public) ; un bourrage aléatoire complète toujours la sortie à 140 mots au minimum. Pour « Caractères invisibles », chaque bit est un caractère U+200B ou U+200C, réparti dans le texte porteur."
 msgstr "La sama kaplinio servas kiel bazo por la tri portiloj. Por « Vortoj », ĉiu vorto el fiksa listo de 2048 vortoj portas 11 bitojn (listo BIP-0039, publika havaĵo); hazarda plenigo ĉiam kompletigas la eligon al minimume 140 vortoj. Por « Nevideblaj signoj », ĉiu bito estas signo U+200B aŭ U+200C, disigita en la porta teksto."
 
-msgid "Tout se passe dans ton navigateur : aucun envoi, aucun cookie. Tout ce que tu saisis (message, mots de passe, clés) et les images que tu charges sont effacés quand tu fermes l’onglet, et le bouton « Supprimer l’image » les efface immédiatement. Seul le choix de langue est gardé dans ce navigateur. Le code est sous licence Apache-2.0."
-msgstr "Ĉio okazas en via retumilo: neniu sendo, neniu kuketo. Ĉio, kion vi entajpas (mesaĝo, pasvortoj, ŝlosiloj) kaj la bildoj, kiujn vi ŝargas, estas forviŝataj, kiam vi fermas la langeton, kaj la butono « Forigi la bildon » forviŝas ilin tuj. Nur la lingvoelekto estas konservata en ĉi tiu retumilo. La kodo estas sub la permesilo Apache-2.0."
-
 msgid "Ce comportement se règle dans le panneau ⚙ de la barre latérale (menu ☰ sur mobile), à côté du choix de langue : décoche « Tout effacer en quittant la page » si tu préfères retrouver ton brouillon en revenant, par exemple depuis cette documentation. Le réglage lui-même est gardé dans ce navigateur, comme le choix de langue."
 msgstr "Tiu konduto agordeblas en la panelo ⚙ de la flanka breto (menuo ☰ sur poŝtelefono), apud la lingvoelekto: malmarku « Tute forviŝi forlasante la paĝon » se vi preferas retrovi vian malneton revenante, ekzemple el ĉi tiu dokumentado. La agordo mem estas konservata en ĉi tiu retumilo, same kiel la lingvoelekto."
 
 msgid "Kryptik est un site 100 % statique, servi par GitHub Pages en HTTPS, ce que le chiffrement du navigateur (Web Crypto) exige : rien d’autre à configurer."
 msgstr "Kryptik estas 100%-e statika retejo, servata de GitHub Pages per HTTPS, kion la ĉifrado de la retumilo (Web Crypto) postulas: nenio alia por agordi."
 
-msgid "Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale."
-msgstr "La laborfluo .github/workflows/pages.yml konvertas la tradukojn kaj poste publikigas la enhavon de public/ ĉe ĉiu puŝo al la ĉefa branĉo."
+msgid "Le workflow .github/workflows/pages.yml convertit les traductions puis publie le contenu de public/ à chaque push sur la branche principale. L’adresse du site suit la forme https://&lt;compte&gt;.github.io/&lt;dépôt&gt;/."
+msgstr "La laborfluo .github/workflows/pages.yml konvertas la tradukojn kaj poste publikigas la enhavon de public/ ĉe ĉiu puŝo al la ĉefa branĉo. La adreso de la retejo sekvas la formon https://&lt;konto&gt;.github.io/&lt;deponejo&gt;/."
 
 msgid "Le guide de contribution (CONTRIBUTING.md, à la racine du dépôt) explique comment signaler un bug, proposer une amélioration et vérifier tes changements en local."
 msgstr "La kontribua gvidilo (CONTRIBUTING.md, ĉe la radiko de la deponejo) klarigas kiel signali cimon, proponi plibonigon kaj kontroli viajn ŝanĝojn loke."
@@ -423,21 +420,6 @@ msgstr "Importi la mesaĝon el teksta dosiero"
 
 msgid "Importer le texte reçu depuis un fichier"
 msgstr "Importi la ricevitan tekston el dosiero"
-
-msgid "Chuchote dans les pixels."
-msgstr "Flustru en la bilderoj."
-
-msgid "Ton secret, déguisé en photo."
-msgstr "Via sekreto, alivestita kiel foto."
-
-msgid "Rien à signaler sur cette image."
-msgstr "Nenio por signali pri ĉi tiu bildo."
-
-msgid "Un message, zéro indice."
-msgstr "Mesaĝo, nula indico."
-
-msgid "Les pixels savent tenir leur langue."
-msgstr "La bilderoj scipovas silenti."
 
 msgid "Une suite de mots ordinaires qui n’a aucun sens à la lecture : passe les filtres automatiques et un simple coup d’œil, pas quelqu’un qui la lit vraiment. Même un message court demande plus de 130 mots."
 msgstr "Sinsekvo de ordinaraj vortoj, sensenca ĉe legado: trapasas la aŭtomatajn filtrilojn kaj simplan ekrigardon, sed ne iun, kiu vere legas ĝin. Eĉ mallonga mesaĝo postulas pli ol 130 vortojn."

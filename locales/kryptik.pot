@@ -273,10 +273,6 @@ msgstr ""
 msgid "Copier le message"
 msgstr ""
 
-#: public/index.html
-msgid "Tout se passe dans ton navigateur : l’image et le texte ne partent nulle part. Kryptik range chaque bit du message dans le dernier bit des canaux rouge, vert et bleu des pixels, puis enregistre le résultat sans perte."
-msgstr ""
-
 #: public/docs.html
 msgid "Documentation — Kryptik"
 msgstr ""
@@ -530,11 +526,15 @@ msgid "signature et chiffrement OpenPGP"
 msgstr ""
 
 #: public/credits.html
-msgid "police de caractères"
+msgid "police de caractères latins"
 msgstr ""
 
 #: public/credits.html
 msgid "liste de 2048 mots anglais (BIP-39, domaine public), utilisée pour le support « Mots »"
+msgstr ""
+
+#: public/credits.html
+msgid "icône des réglages"
 msgstr ""
 
 #: public/credits.html
@@ -559,26 +559,6 @@ msgstr ""
 
 #: public/js/app.js
 msgid "Importer le texte reçu depuis un fichier"
-msgstr ""
-
-#: public/js/app.js
-msgid "Chuchote dans les pixels."
-msgstr ""
-
-#: public/js/app.js
-msgid "Ton secret, déguisé en photo."
-msgstr ""
-
-#: public/js/app.js
-msgid "Rien à signaler sur cette image."
-msgstr ""
-
-#: public/js/app.js
-msgid "Un message, zéro indice."
-msgstr ""
-
-#: public/js/app.js
-msgid "Les pixels savent tenir leur langue."
 msgstr ""
 
 #: public/js/app.js
