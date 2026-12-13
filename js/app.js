@@ -31,7 +31,7 @@ function pxCall(type, payload, transfer) {
   });
 }
 
-// chargement différé de la biblio PGP
+// hargement différé bibliothèque PGP
 let pgpLoad = null;
 function ensurePgp() {
   if (window.openpgp) return Promise.resolve();
@@ -56,9 +56,6 @@ const K_FILE_MSG = N_("Importer le message depuis un fichier texte");
 const K_FILE_TXT = N_("Importer le texte reçu depuis un fichier");
 const K_FILE_PGP = N_("Importer une clé PGP depuis un fichier (.asc, .pgp)");
 const K_FILE_TO_HIDE = N_("Dépose un fichier ici, ou touche pour en choisir un");
-const TAGS = [N_("Chuchote dans les pixels."), N_("Ton secret, déguisé en photo."), N_("Rien à signaler sur cette image."),
-  N_("Un message, zéro indice."), N_("Les pixels savent tenir leur langue.")];
-const tagIdx = Math.floor(Math.random() * TAGS.length);
 const SUP_NOTE = {
   words: N_("Une suite de mots ordinaires qui n’a aucun sens à la lecture : passe les filtres automatiques et un simple coup d’œil, pas quelqu’un qui la lit vraiment. Même un message court demande plus de 130 mots."),
   invisible: N_("Des caractères invisibles glissés dans un texte que tu écris, qui paraît inchangé. Plus faible : convient à une note ou un document, pas à un texte que quelqu’un va vérifier de près.")
@@ -302,7 +299,7 @@ async function pgpDecryptForRecipient(armored) {
   catch (e) { throw new Error(t("Message PGP illisible : il a probablement été altéré.")); }
   const pub = $("pgp-pub").value.trim();
   let verificationKeys;
-  if (pub) { try { verificationKeys = [await openpgp.readKey({ armoredKey: pub })]; } catch (e) { /* clé illisible */ } }
+  if (pub) { try { verificationKeys = [await openpgp.readKey({ armoredKey: pub })]; } catch (e) { /* clé illisible, essaye quand même de déchiffrer */ } }
   let res;
   try { res = await openpgp.decrypt({ message: msgObj, decryptionKeys: pk, verificationKeys }); }
   catch (e) { throw new Error(t("Déchiffrement impossible : clé privée incorrecte, ou message corrompu.")); }
@@ -337,7 +334,6 @@ async function parsePayload(buf, noMsg, corrupt) {
 }
 
 // support « Mots »
-// Liste de 2048 mots (public/js/wordlist.js) : 11 bits par mot
 const WBITS = 11, MIN_WORDS = 140;
 const wordsNeeded = (byteLen) => Math.max(MIN_WORDS, Math.ceil(byteLen * 8 / WBITS));
 let WORD_INDEX = null;
@@ -851,7 +847,6 @@ maybeWipe();
 
 // textes pilotés par le JS
 function renderTexts() {
-  $("tag").textContent = t(TAGS[tagIdx]);
   if (!imgH) $("name-h").textContent = t(K_H);
   if (!imgR) $("name-r").textContent = t(K_R);
   if (!msgFileLoaded) $("name-msg-file").textContent = t(K_FILE_MSG);
