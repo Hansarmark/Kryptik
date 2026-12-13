@@ -31,6 +31,7 @@ function pxCall(type, payload, transfer) {
   });
 }
 
+// chargement différé de la biblio PGP
 let pgpLoad = null;
 function ensurePgp() {
   if (window.openpgp) return Promise.resolve();
@@ -280,10 +281,7 @@ async function buildPayload(msg, pw, sk, passphrase, recipientPub, fileEnvelope)
   } else data = enc.encode(msg);
   if (pw) {
     flags |= 1;
-    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-    const aad = headerAad(flags, data.length + 44);
-    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: aad }, await key(pw, salt), data));
-    data = concat([salt, iv, ct]);
+    data = new Uint8Array(await pxCall("pwEncrypt", { pw, flags, data: data.buffer }));
   }
   const n = data.length;
   return concat([new Uint8Array([...MAGIC, flags, (n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]), data]);
@@ -328,8 +326,7 @@ async function parsePayload(buf, noMsg, corrupt) {
   if (flags & 1) {
     const pw = $("pw-r").value;
     if (!pw) throw new Error(t("Ce message est chiffré : saisis le mot de passe."));
-    const aad = headerAad(flags, n);
-    try { raw = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: p.slice(16, 28), additionalData: aad }, await key(pw, p.slice(0, 16)), p.slice(28))); }
+    try { raw = new Uint8Array(await pxCall("pwDecrypt", { pw, flags, n, p: p.buffer })); }
     catch (e) { throw new Error(t("Mot de passe incorrect.")); }
   } else raw = p;
   if (flags & 16) return { file: decodeFileEnvelope(raw) };
@@ -609,10 +606,10 @@ function tiffBytes(c) {
   b.set(d, pix);
   return b;
 }
-function tiffIntact(b, w, h) {
+async function tiffIntact(b, w, h) {
   try {
     const px = b.slice(TIFF_PIX, TIFF_PIX + w * h * 4);
-    return readBits(px, lastAll.length, (b) => bitPos(b, carriers(px))).every((v, i) => v === lastAll[i]);
+    return await pxCall("verifyIntact", { buffer: px.buffer, all: lastAll });
   } catch (e) { return false; }
 }
 function tiffLoad(file) {
@@ -636,14 +633,14 @@ function tiffLoad(file) {
     if (spp === 4) d.set(b.subarray(off, off + w * h * 4));
     else if (spp === 3) for (let i = 0, j = 0; i < w * h; i++) { d[j++] = b[off + i * 3]; d[j++] = b[off + i * 3 + 1]; d[j++] = b[off + i * 3 + 2]; d[j++] = 255; }
     else throw new Error("tiff");
-    x.putImageData(id, 0, 0); c.op = opaqueOf(d);
+    x.putImageData(id, 0, 0); c.op = await pxCall("opaque", { buffer: d.buffer });
     return c;
   })();
 }
 async function intact(blob) {
   try {
     const c = await loadImage(blob), px = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
-    return readBits(px, lastAll.length, (b) => bitPos(b, carriers(px))).every((v, i) => v === lastAll[i]);
+    return await pxCall("verifyIntact", { buffer: px.buffer, all: lastAll });
   } catch (e) { return false; }
 }
 // fichier à enregistrer : PNG par défaut (recommandé), ou extension d'origine
@@ -654,7 +651,7 @@ async function pack() {
     let real = null;
     if (ext === "bmp") real = bmpBlob(flatten(outCanvas));
     else if (ext === "webp") { const b = await new Promise((r) => outCanvas.toBlob(r, "image/webp", 1)); if (b && b.type === "image/webp") real = b; }
-    if (ext === "tiff" || ext === "tif") { const b = tiffBytes(outCanvas); real = new Blob([b], { type: "image/tiff" }); if (tiffIntact(b, outCanvas.width, outCanvas.height)) blob = real; }
+    if (ext === "tiff" || ext === "tif") { const b = tiffBytes(outCanvas); real = new Blob([b], { type: "image/tiff" }); if (await tiffIntact(b, outCanvas.width, outCanvas.height)) blob = real; }
     else if (real && await intact(real)) blob = real;
     else if (LOSSY.includes(ext)) note = t("Le .{ext} perd des pixels à chaque enregistrement et détruirait ton message. Kryptik garde donc une vraie image PNG, simplement nommée .{ext}. Elle s’ouvre normalement, mais une appli qui la recompresse efface le message.", { ext });
     else note = t("Ton navigateur n’a pas pu encoder du .{ext} sans perte : le fichier est une image PNG nommée .{ext}.", { ext });

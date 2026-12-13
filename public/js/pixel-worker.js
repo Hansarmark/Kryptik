@@ -90,6 +90,45 @@ async function doExtract({ buffer, rk }) {
   return { result: { header: h, data }, transfer: [data.buffer] };
 }
 
+// dérivation de clé (mot de passe) et chiffrement AES-256-GCM
+async function deriveKey(pw, salt) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+function headerAad(flags, n) {
+  return new Uint8Array([...MAGIC, flags & ~8, (n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]);
+}
+async function doPwEncrypt({ pw, flags, data }) {
+  const bytes = new Uint8Array(data);
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const aad = headerAad(flags, bytes.length + 44);
+  const k = await deriveKey(pw, salt);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: aad }, k, bytes));
+  const out = concat([salt, iv, ct]);
+  return { result: out.buffer, transfer: [out.buffer] };
+}
+async function doPwDecrypt({ pw, flags, n, p }) {
+  const pbytes = new Uint8Array(p);
+  const aad = headerAad(flags, n);
+  const k = await deriveKey(pw, pbytes.slice(0, 16));
+  let raw;
+  try {
+    raw = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: pbytes.slice(16, 28), additionalData: aad }, k, pbytes.slice(28)));
+  } catch (e) { throw "BAD_PASSWORD"; }
+  return { result: raw.buffer, transfer: [raw.buffer] };
+}
+
+function doVerifyIntact({ buffer, all }) {
+  try {
+    const px = new Uint8ClampedArray(buffer);
+    const idx = carriers(px);
+    const out = readBits(px, all.length, (b) => bitPos(b, idx));
+    return { result: out.every((v, i) => v === all[i]) };
+  } catch (e) {
+    return { result: false };
+  }
+}
+
 function doDiff({ a, b, w, h }) {
   const av = new Uint8ClampedArray(a), bv = new Uint8ClampedArray(b);
   const d = new Uint8ClampedArray(av.length);
@@ -102,7 +141,7 @@ function doDiff({ a, b, w, h }) {
   return { result: { diffBuffer: d.buffer, n }, transfer: [d.buffer] };
 }
 
-const OPS = { opaque: doOpaque, embed: doEmbed, extract: doExtract, diff: doDiff };
+const OPS = { opaque: doOpaque, embed: doEmbed, extract: doExtract, diff: doDiff, pwEncrypt: doPwEncrypt, pwDecrypt: doPwDecrypt, verifyIntact: doVerifyIntact };
 
 self.onmessage = async (e) => {
   const { id, type, payload } = e.data;
